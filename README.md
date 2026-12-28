@@ -36,7 +36,7 @@ npm run og         # re-render public/og.png after changing the tagline
 | Phone, email, founder, company identifiers (CIN, GSTIN, address) | `lib/site.ts` |
 | All prices and plan features | `lib/pricing.ts` |
 | Colours, fonts, spacing tokens | `app/globals.css` (`:root`) |
-| Home page | `app/page.tsx` + `app/home.css` |
+| Home page | `public/home.html` (standalone file, served at `/` by the rewrite in `next.config.ts`) + `app/home.css` |
 | Other pages | `app/<route>/page.tsx` (styles in `app/pages.css`) |
 | Shared UI (nav, footer, pricing cards, comparison table…) | `components/` |
 | Contact form email sending | `app/api/contact/route.ts` |

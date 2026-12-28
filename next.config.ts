@@ -16,6 +16,10 @@ const csp = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // The home page is one standalone file, public/home.html. Every other page is in app/.
+  async rewrites() {
+    return { beforeFiles: [{ source: '/', destination: '/home.html' }], afterFiles: [], fallback: [] };
+  },
   async headers() {
     return [
       {
