@@ -18,10 +18,12 @@ const pos = (i: number) => {
   return { left: `${((200 + R * Math.cos(a)) / 400) * 100}%`, top: `${((200 + R * Math.sin(a)) / 400) * 100}%` };
 };
 
-export function LoopSteps() {
+type Step = { icon: string; t: string; d: string };
+
+export function LoopSteps({ steps = loopSteps }: { steps?: Step[] }) {
   return (
     <ol className="ts-loop-steps">
-      {loopSteps.map((s, i) => (
+      {steps.map((s, i) => (
         <li key={s.t} style={{ animationDelay: `${i * 1.5}s` }}>
           <span className="n mono">0{i + 1}</span>
           <span><strong>{s.t}.</strong> {s.d}</span>
@@ -31,9 +33,11 @@ export function LoopSteps() {
   );
 }
 
-export default function ContinuousLoop() {
+export default function ContinuousLoop({
+  steps = loopSteps, kicker = 'continuous', title = 'Every release.', sub = 'Every week. Every fix retested.',
+}: { steps?: Step[]; kicker?: string; title?: string; sub?: string }) {
   return (
-    <div className="ts-loop" aria-label="Continuous testing loop: ship, attack, prove, verify, fix, evidence, repeat">
+    <div className="ts-loop" role="img" aria-label={`Steps in order: ${steps.map((s) => s.t).join(', ')}`}>
       <div className="sweep" aria-hidden="true" />
       <svg viewBox="0 0 400 400" aria-hidden="true">
         <circle cx="200" cy="200" r={R + 26} fill="none" stroke="rgba(255,255,255,0.05)" />
@@ -41,16 +45,16 @@ export default function ContinuousLoop() {
         <circle cx="200" cy="200" r={R - 26} fill="none" stroke="rgba(255,255,255,0.05)" />
       </svg>
       <div className="orbit" aria-hidden="true"><i /></div>
-      {loopSteps.map((s, i) => (
+      {steps.map((s, i) => (
         <div className="node" key={s.t} style={{ ...pos(i), animationDelay: `${i * 1.5}s` }}>
           <Icon name={s.icon} size={16} />
           <span>{s.t}</span>
         </div>
       ))}
       <div className="center">
-        <span className="mono dim">continuous</span>
-        <strong>Every release.</strong>
-        <span className="sub">Every week. Every fix retested.</span>
+        <span className="mono dim">{kicker}</span>
+        <strong>{title}</strong>
+        <span className="sub">{sub}</span>
       </div>
     </div>
   );

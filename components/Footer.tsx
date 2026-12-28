@@ -20,7 +20,7 @@ export default function Footer() {
         <div className="footer-top">
           <div className="footer-brand">
             <Logo />
-            <p>Continuous AI pentesting for web apps and APIs, built by ex-Google engineers. Every report signed by a senior expert.</p>
+            <p>Security testing for web apps, APIs and AI applications. We test only with your written permission.</p>
             <div className="footer-contact">
               <a href={`tel:${site.phoneE164}`}><Icon name="phone" size={16} /> {site.phoneDisplay}</a>
               <a href={`mailto:${site.email}`}><Icon name="mail" size={16} /> {site.email}</a>
