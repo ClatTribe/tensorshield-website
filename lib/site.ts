@@ -8,10 +8,8 @@ export const SITE_URL = (
 
 export const site = {
   name: 'TensorShield',
-  tagline: 'Always-on pentesting. Audit-ready on demand.',
-  positioning: 'Security at machine speed',
   description:
-    'TensorShield runs continuous AI-driven penetration testing on your web apps and APIs, proves what is exploitable, and delivers SOC 2 and ISO 27001-ready VAPT reports on demand, reviewed and signed by a senior security engineer.',
+    'TensorShield tests AI apps and AI agents for security problems, helps fix what it finds, and sets limits on what the AI can do.',
   email: 'hello@tensorshield.in',
   phoneDisplay: '+91 80049 20400',
   phoneE164: '+918004920400',
@@ -22,8 +20,10 @@ export const site = {
     name: 'Ashish Mishra',
     role: 'Founder',
     linkedin: 'https://www.linkedin.com/in/eashishm/',
-    summary: '15+ years in cybersecurity at Google and Intel',
+    summary: 'around a decade of cybersecurity experience, including at Google and Intel',
   },
+  // The strip at the very top of every page. Change it when there is news; empty text hides it.
+  news: { tag: 'New', text: 'See what an AI app security report looks like', section: 'report' },
   // Fill these in once incorporated. Empty values are hidden from the footer.
   legal: {
     entity: '',
@@ -31,5 +31,5 @@ export const site = {
     gstin: '',
     address: '',
   },
-  updated: '2026-11-04',
+  updated: '2026-12-28',
 };

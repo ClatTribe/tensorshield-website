@@ -4,21 +4,8 @@ import ConsoleAnimator from './ConsoleAnimator';
 import './Console.css';
 
 export type Line = { t: string; c: 'cyan' | 'lime' | 'crit' | 'dim'; m: string };
-const defaultLines: Line[] = [
-  { t: 'scope', c: 'cyan', m: 'allow-list loaded · 3 hosts · egress via 13.235.x.x · rate 10 rps' },
-  { t: 'recon', c: 'dim', m: 'subfinder → 14 hosts · httpx → 9 live · openapi.json diff: +2 endpoints' },
-  { t: 'auth', c: 'dim', m: 'role=admin ✓  role=member_a ✓  role=member_b ✓  (tokens vaulted)' },
-  { t: 'agent', c: 'lime', m: 'GET /api/v2/invoices/{id} as member_b → probing object ownership' },
-  { t: 'exploit', c: 'crit', m: 'BOLA confirmed: member_b read invoice #4412 owned by member_a' },
-  { t: 'evidence', c: 'dim', m: 'req/resp sha256:9f2c…e1 · PoC saved · CVSS 3.1 8.1 (computed)' },
-  { t: 'agent', c: 'lime', m: 'POST /api/v2/export → testing SSRF via callback_url' },
-  { t: 'verify', c: 'dim', m: 'no outbound callback observed → unproven, discarded' },
-  { t: 'report', c: 'cyan', m: 'mapped → SOC 2 CC4.1, CC7.1 · ISO 27001 A.8.8 · queued for human sign-off' },
-];
 
-export default function Console({
-  lines = defaultLines, title = 'tensorshield · continuous run · app.example.com', status = 'live', label = 'Illustrative TensorShield agent run', foot,
-}: { lines?: Line[]; title?: string; status?: string; label?: string; foot?: ReactNode }) {
+export default function Console({ lines, title, status, label, foot }: { lines: Line[]; title: string; status: string; label: string; foot: ReactNode }) {
   return (
     <div className="ts-console" role="group" aria-label={label}>
       <div className="console-bar">
@@ -35,14 +22,7 @@ export default function Console({
         <div className="ln cursor-ln"><span className="tag lime">$</span> <span className="cursor" /></div>
       </div>
       <div className="console-foot">
-        {foot ?? (
-          <>
-            <div className="stat"><span className="sev sev-crit">crit</span> 1 new</div>
-            <div className="stat"><span className="sev sev-high">high</span> 0</div>
-            <div className="stat"><span className="sev sev-med">med</span> 2 fixed</div>
-            <div className="stat dim mono">illustrative run</div>
-          </>
-        )}
+        {foot}
       </div>
       <ConsoleAnimator />
     </div>

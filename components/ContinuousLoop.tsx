@@ -1,16 +1,7 @@
-// The continuous loop: ship → attack → prove → verify → fix → evidence → ship.
+// How we work, as a ring of six steps.
 // Pure CSS animation: the sweep, travelling dot, node highlights and step list all run on one 9s cycle so they stay in sync.
 import Icon from './Icon';
 import './ContinuousLoop.css';
-
-export const loopSteps = [
-  { icon: 'git', t: 'Ship', d: 'You release new code' },
-  { icon: 'bolt', t: 'Attack', d: 'AI agents attack what changed' },
-  { icon: 'target', t: 'Prove', d: 'Only exploitable issues survive' },
-  { icon: 'fingerprint', t: 'Verify', d: 'A senior expert confirms impact' },
-  { icon: 'refresh', t: 'Fix', d: 'Your team ships the fix, we retest' },
-  { icon: 'file', t: 'Evidence', d: 'Proof logged for your auditor' },
-];
 
 const R = 150;
 const pos = (i: number) => {
@@ -20,7 +11,7 @@ const pos = (i: number) => {
 
 type Step = { icon: string; t: string; d: string };
 
-export function LoopSteps({ steps = loopSteps }: { steps?: Step[] }) {
+export function LoopSteps({ steps }: { steps: Step[] }) {
   return (
     <ol className="ts-loop-steps">
       {steps.map((s, i) => (
@@ -33,9 +24,7 @@ export function LoopSteps({ steps = loopSteps }: { steps?: Step[] }) {
   );
 }
 
-export default function ContinuousLoop({
-  steps = loopSteps, kicker = 'continuous', title = 'Every release.', sub = 'Every week. Every fix retested.',
-}: { steps?: Step[]; kicker?: string; title?: string; sub?: string }) {
+export default function ContinuousLoop({ steps, kicker, title, sub }: { steps: Step[]; kicker: string; title: string; sub: string }) {
   return (
     <div className="ts-loop" role="img" aria-label={`Steps in order: ${steps.map((s) => s.t).join(', ')}`}>
       <div className="sweep" aria-hidden="true" />

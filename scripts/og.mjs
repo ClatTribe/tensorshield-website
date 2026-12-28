@@ -1,4 +1,4 @@
-// Renders public/og.png (1200x630) for social cards. Run: npm run og
+// Renders public/social.png (1200x630) for social cards. Run: npm run og
 import sharp from 'sharp';
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <defs>
@@ -16,13 +16,13 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" v
     <path d="M15.75 17.25h16.5M24 17.25v16.5" stroke="url(#g)" stroke-width="3.9" stroke-linecap="round"/>
     <text x="64" y="34" font-family="Helvetica Neue, Arial, sans-serif" font-size="34" font-weight="700" fill="#f3f5f8" letter-spacing="-1">TensorShield</text>
   </g>
-  <text x="80" y="300" font-family="Helvetica Neue, Arial, sans-serif" font-size="78" font-weight="700" fill="#f3f5f8" letter-spacing="-3">Always-on pentesting.</text>
-  <text x="80" y="392" font-family="Helvetica Neue, Arial, sans-serif" font-size="78" font-weight="700" fill="url(#g)" letter-spacing="-3">Audit-ready on demand.</text>
-  <text x="80" y="470" font-family="Helvetica Neue, Arial, sans-serif" font-size="28" fill="#9aa3b2">Continuous AI pentesting for web apps &amp; APIs · SOC 2 &amp; ISO 27001 VAPT reports</text>
+  <text x="80" y="300" font-family="Helvetica Neue, Arial, sans-serif" font-size="78" font-weight="700" fill="#f3f5f8" letter-spacing="-3">We attack your AI app</text>
+  <text x="80" y="392" font-family="Helvetica Neue, Arial, sans-serif" font-size="78" font-weight="700" fill="url(#g)" letter-spacing="-3">before someone else does.</text>
+  <text x="80" y="470" font-family="Helvetica Neue, Arial, sans-serif" font-size="34" fill="#c9d0d9">Then we help you fix it.</text>
   <g font-family="Menlo, monospace" font-size="20" fill="#c3ff4f">
-    <rect x="80" y="520" width="300" height="46" rx="23" fill="#c3ff4f" fill-opacity="0.1" stroke="#c3ff4f" stroke-opacity="0.4"/>
-    <text x="104" y="550">SECURITY AT MACHINE SPEED</text>
+    <rect x="80" y="520" width="326" height="46" rx="23" fill="#c3ff4f" fill-opacity="0.1" stroke="#c3ff4f" stroke-opacity="0.4"/>
+    <text x="104" y="550">AI APP SECURITY TESTING</text>
   </g>
 </svg>`;
-await sharp(Buffer.from(svg)).png().toFile(new URL('../public/og.png', import.meta.url).pathname);
-console.log('public/og.png written');
+await sharp(Buffer.from(svg)).png().toFile(new URL('../public/social.png', import.meta.url).pathname);
+console.log('public/social.png written');

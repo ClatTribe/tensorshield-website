@@ -5,11 +5,8 @@ import { site } from '@/lib/site';
 import './Footer.css';
 
 const cols = [
-  { title: 'Product', links: [['/platform', 'How it works'], ['/pricing', 'Pricing'], ['/trust', 'Trust & safety'], ['/contact', 'Book a free call']] },
-  { title: 'Solutions', links: [['/solutions/startups', 'Startups'], ['/solutions/enterprise', 'Growing teams'], ['/solutions/fintech', 'Fintech'], ['/solutions/healthtech', 'Healthtech']] },
-  { title: 'Compliance', links: [['/compliance/soc-2-penetration-testing', 'SOC 2 penetration testing'], ['/compliance/iso-27001-penetration-testing', 'ISO 27001 penetration testing'], ['/vapt-india', 'VAPT services in India']] },
-  { title: 'Company', links: [['/about', 'About'], ['/contact', 'Contact'], ['/legal/responsible-disclosure', 'Responsible disclosure'], ['/llms.txt', 'llms.txt']] },
-  { title: 'Legal', links: [['/legal/privacy', 'Privacy policy'], ['/legal/terms', 'Terms of service'], ['/legal/refunds', 'Cancellation & refunds']] },
+  { title: 'TensorShield', links: [['/#services', 'How it works'], ['/#control', 'Agent control'], ['/#report', 'Sample report'], ['/#compliance', 'SOC 2 and ISO 27001'], ['/#company', 'Who you work with'], ['/#contact', 'Contact']] },
+  { title: 'Legal', links: [['/legal/privacy', 'Privacy policy'], ['/legal/terms', 'Terms of service'], ['/legal/refunds', 'Cancellation and refunds'], ['/legal/responsible-disclosure', 'Report a security issue']] },
 ];
 
 export default function Footer() {
@@ -32,7 +29,7 @@ export default function Footer() {
               <h4>{c.title}</h4>
               <ul>
                 {c.links.map(([href, label]) => (
-                  <li key={href + label}>{href.endsWith('.txt') ? <a href={href}>{label}</a> : <Link href={href}>{label}</Link>}</li>
+                  <li key={href + label}><Link href={href}>{label}</Link></li>
                 ))}
               </ul>
             </div>

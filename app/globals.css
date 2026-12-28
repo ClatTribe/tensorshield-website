@@ -211,5 +211,3 @@ h3 { font-size: 1.2rem; letter-spacing: -0.02em; line-height: 1.3; }
   .reveal { opacity: 1; transform: none; }
 }
 
-/* Currency visibility (set on <html data-cur> before paint) */
-html[data-cur='usd'] .p-inr, html[data-cur='inr'] .p-usd, html:not([data-cur]) .p-inr { display: none !important; }
