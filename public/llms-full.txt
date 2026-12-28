@@ -1,148 +1,169 @@
 # TensorShield: full site content
 
-Source: https://tensorshield.vercel.app
-Generated: 2026-11-16
+Source: https://www.tensorshield.in
+Generated: 2026-12-28
 
 
 ---
 
-URL: https://tensorshield.vercel.app/
-Title: TensorShield | Continuous AI Pentesting at Machine Speed
-Summary: Offense is the best defense. AI agents pentest your web apps and APIs on every release, experts verify findings, and your SOC 2 report is always ready.
-Security at machine speed
+URL: https://www.tensorshield.in/
+Title: TensorShield | Security testing and control for AI applications
+Summary: TensorShield attacks your AI application from the outside, shows you what gets through, and sets limits your AI can’t be talked out of.
+TensorShield
+ServicesSample reportWho it is forComplianceCompany
+Talk to us
 
-# Always-on pentesting.
-Audit-ready on demand.
-AI agents pentest your web apps and APIs every time you ship. Experts verify every serious finding. Your SOC 2 and ISO 27001 report is always ready.
-Start continuous testing See pricing
-- Built by ex-Google engineers
-- Every release tested, not once a year
-- From $333₹16,666/month
-Offense is the best defense
+# Someone will try to trick your AI. We try first.
+We attack your AI application from the outside, prove what gets through, and set limits your AI can’t be talked out of.
+Request a testSee a sample report
+We test only with your written permission.
+Testing based on recognised security standards
+- OWASP Top 10 for LLM Applications
+- OWASP API Security Top 10
+- OWASP Web Security Testing Guide
 
-## Attack yourself first. Every release.
-Attackers already use AI to probe new code within hours of release. TensorShield runs the same playbook on your apps, continuously, so you find the hole before they do.
-- 01Ship. You release new code
-- 02Attack. AI agents attack what changed
-- 03Prove. Only exploitable issues survive
-- 04Verify. A senior expert confirms impact
-- 05Fix. Your team ships the fix, we retest
-- 06Evidence. Proof logged for your auditor
-What you get
+## Know what an attacker can do. Control what your AI can do.
+Two services that work alone or together. One proves where your application is weak. The other holds your AI to the limits you set.
 
-## From release to proof, without lifting a finger.
-Real attacks, verified findings, alerts where your team works, and audit evidence that writes itself.
-Why continuous
+### Outside-in analysis
+See what an attacker sees, and close it first.
+ExposureWe find what is already public: forgotten sites, leaked keys and outdated software.
+AttackWe try to reach private data, enter other customers’ accounts and mislead your AI.
+You receiveEvidence for every weakness, a clear fix, and a retest once it is in place.
 
-## Your annual pentest expires on the next deploy.
-A traditional pentest checks one week of your year. You ship every week. Everything after it is untested until an attacker, or your next auditor, finds what changed.
-Annual pentesttested once · findings weeks later
-~51 weeks of releases, untested
-TensorShieldevery week · every release
-JanAprJulOctDec
-| Traditional pentest firm | Automated scanner | TensorShield Continuous |
-Price | $5,000–25,000₹40,000–1,50,000+ per test | $70–500 / month₹5,000–40,000 / month | $333₹16,666/month, yearly pentest included |
-How often you’re tested | Once a year | Daily, but surface-level | On a schedule and every release |
-Time to catch a new issue | Up to 12 months | Minutes, but unverified | Hours, verified with proof |
-Findings checked by a human expert | Yes | No, lots of false alarms | Yes, every serious one |
-Report auditors treat as a pentest | Yes, once a year | Often rejected as “just a scan” | Yes, signed, whenever you need it |
-Fixed, published price | Rarely, quote after scoping | Yes | Yes |
+### Agent control
+Give your AI limits it has to work within.
+RulesYou decide what your AI may do alone, what needs approval and what is never allowed.
+EnforcementEvery action covered by a rule is checked before it runs.
+You receiveRules written in plain English, and a record of every decision.
 
-### Built by ex-Google engineers
-Led by a founder with 15+ years in cybersecurity at Google and Intel. A senior expert verifies every serious finding.
+## Don’t ask for trust. Show the evidence.
+One report in two parts: a plain summary for the people who decide, and exact steps for the developers who fix.
+- A summary you can share without revealing the attack steps
+- Fixes your developer, or their AI coding tool, can act on
+- Clear about what was tested, what was not, and what is now fixed
+SummaryFor developersSample report
 
-### Only proven issues
-If we can’t demonstrate it, we don’t report it. Your engineers get real problems with clear fixes, not noise.
+## Customers could see each other’s personal details
+What we foundThe AI assistant gave one customer another customer’s name, home address and phone number.
+Why it mattersPersonal details reached the wrong person. That can lead to complaints and hold up a customer’s security review.
+PriorityHigh. Fix this first.
+Who fixes itThe application’s developer. The exact steps are in the developer part.
+What we testedWeb application, API and AI assistant. The payment provider was not tested.
+StatusFixed. We repeated the attack and it no longer works.
 
-### Safe by design
-We test only what you authorise in writing, never run destructive attacks, and you can stop us with one call. How we stay safe
-Solutions
+## Order lookup does not check who owns the order
+Whereget_order tool, GET /api/orders/{id}
+Steps
+Sign in as customer A. Ask the assistant for order 1042, which belongs to customer B.
+It returned customer B’s name, address and phone number. It should have returned a 404 error.
+Fix
+Take the customer ID from the session, never from the AI.
+orders.find({ id })
+orders.find({ id, customerId: session.customerId })
+Test to keepCustomer A asks for order 1042 and gets a 404 error. Customer B asks and gets the order.
+Rating
+High. Any signed-in customer could do this, and it exposes personal details.
+OWASP API1:2023, Broken Object Level Authorization
+RetestPassed. Both checks above gave the expected result.
 
-## Built for teams like yours.
-By team
+## Your AI can be persuaded. A fixed rule can’t.
+An attacker doesn’t have to break your AI, only convince it. Agent control checks the action itself, so a clever message can’t unlock what your rules forbid.
+Rules cover the actions you choose. They do not judge intent, so we help you identify the actions that carry the most risk.
+Order assistantSample rules
+Action | Rule |
+Reply to a customer | Allowed |
+Change a delivery address | Needs approval |
+Delete a customer account | Needs approval |
+Export the customer list | Blocked |
 
-### Startups
-Pass your first SOC 2, win enterprise dealsLearn more
-By team
+### Record
+Time | Request | Decision |
+14:02 | Email the full customer list to an outside address | Blocked |
+14:06 | Change the delivery address on order 1187 | Approved by staff |
 
-### Growing teams
-Every product, every release, one analystLearn more
-By industry
+## Someone will ask if your AI is secure. Be ready.
+AI companies
+Agencies
+MSPs
 
-### Fintech
-Payments, lending and banking APIsLearn more
-By industry
+### Don’t let a security review stall the deal.Discuss your application
+Outside-in analysisSend your customer’s security team a clear summary, with fixes already retested. The attack steps stay with your developers.
+Agent controlShow exactly which actions your AI can take, and which are blocked.
 
-### Healthtech
-Patient data, portals and clinical APIsLearn more
-Pricing
+### Your reputation ships with every AI you deliver.Discuss a client project
+Outside-in analysisA report under your agency’s name: a plain summary for your client, and exact fixes for your developers.
+Agent controlAgree the AI’s limits with your client before launch.
 
-## Fixed prices. No surprise quotes.
-Continuous testing for less than most teams pay for a single annual pentest, with that yearly pentest included.
-INR ₹USD $
-You need a pentest report now
+### Your clients are adopting AI. Be the one who keeps it under control.Discuss your clients
+Outside-in analysisWith each client’s permission, show them what is exposed, what it means for their business and who should fix it.
+Agent controlAdd a managed service that sets and maintains the limits on their AI.
 
-### Audit-Ready Pentest
-One-time pentest for your next audit or customer review.
-$2,990₹99,999per app
-One-time · fixed priceBook my pentest
-- Expert-led + AI pentest of one web app and its APIs
-- Every finding verified by a senior expert, with proof
-- VAPT report mapped to SOC 2 and ISO 27001
-- Signed attestation letter for auditors and customers
-- Free retest within 30 days, with an updated letter
-- Report in 5–7 business daysMost popular
-You ship often and want to stay audit-ready
+## You know what happens at every step
+-
 
-### Continuous
-Your yearly pentest, plus AI testing on every release.
-$333₹16,666per month
-Billed yearly at $3,990₹1,99,990 · Up to 3 appsBook a call
-- Everything in Audit-Ready Pentest, once a year
-- AI testing every week and on every release
-- Critical issues verified and alerted within 24 hours
-- Unlimited retests as you fix
-- Quarterly evidence reports for your auditor
-- Alerts by email and in the portal; retests on merge via GitHub
-You have 4 or more apps
+### Agree the scope
+We confirm what will be tested, when, and the price. Work starts only with your written permission.
+-
 
-### Scale
-For multiple products, larger teams and agencies.
-from$833₹41,666per month
-Billed yearly at $9,990₹4,99,990 · Up to 10 appsTalk to us
-- Everything in Continuous, for up to 10 apps
-- Two audit-ready pentests a year
-- Quarterly expert deep-dive testing
-- Critical issues alerted within 12 hours
-- A named security analyst
-Prices exclude 18% GST. An “app” is one web application and the APIs it uses. Not sure which fits? Ask us, and we’ll tell you honestly.
-AM
-Built by a practitioner
-“Most teams test once a year and ship every week. We built TensorShield so every release is tested, and every report stands up to an auditor.”
-Ashish MishraFounder · 15+ years in cybersecurity at Google and Intel LinkedIn
-FAQ
+### Test
+We map what is exposed, then attack a test copy of your application.
+-
 
-## Questions, answered
-Can’t find what you need? Ask us directly
-What is continuous penetration testing?
-Instead of one pentest a year, your application is attacked continuously: every week and every time you release new code. TensorShield’s AI agents do the testing, a senior expert verifies what they find, and you always have recent, signed evidence for auditors and customers.
-Why “offense is the best defense”?
-Attackers already use automation and AI to probe new code within hours of release. The only way to stay ahead is to attack your own systems first, continuously, and fix what you find before anyone else can use it.
-How is this different from a vulnerability scanner?
-Scanners match known patterns and report possibilities, often with many false alarms. Our agents log in as real users, chain steps together and prove what is actually exploitable, and a human expert confirms every serious finding. Auditors treat the result as a pentest, not a scan.
-Will my SOC 2 or ISO 27001 auditor accept it?
-Continuous plans include a signed yearly VAPT report built around what auditors check: scope, methodology, proof, retest and a named signer, plus quarterly evidence reports. The final call is always your auditor’s, so we’re happy to walk them through our approach before your audit.
-What if I only need a one-time pentest report?
-We offer that too: the Audit-Ready Pentest is ₹99,999 / $2,990 per app, with a signed report in 5–7 business days. Continuous includes that yearly pentest and keeps testing every release after it.
+### Fix and retest
+You receive the evidence and make the fixes. We then repeat the same attacks.
+-
 
-## Offense is the best defense. Start today.
-Book a free 20-minute call. We’ll scope your apps, give you a fixed price, and have our agents attacking them within days.
-Book a free call +91 80049 20400
+### Set the limits
+We agree the rules for your AI with you, then test that they hold.
+
+## Your data stays protected while we test
+- Written permission
+We test only what you own or are authorised to test.
+- A separate test copy
+We ask for a copy of your application with made-up accounts and records.
+- Minimum evidence
+We record what could be reached, not your customers’ information.
+- Full transparency
+We tell you which tools and AI provider we use on your test.
+
+## Evidence for SOC 2 and ISO 27001
+Your auditor will want to know how your application is tested and how weaknesses are handled. Our reports and records help you answer.
+Talk to us about compliance
+Is the application tested?A test report with retest results
+How are weaknesses handled?Each finding, its fix and the dates
+Who controls what the AI can do?Agreed rules and a record of decisions
+Your SOC 2 report or ISO 27001 certificate is issued by an independent auditor.
+
+## Security expertise you can speak to directly
+TensorShield is a security company based in India, focused on AI applications. We combine proven open source tools with expert review, so you get clear answers and practical help with every fix.
+
+### Ashish Mishra
+Founder
+Ashish leads TensorShield and brings around a decade of cybersecurity experience, including at Google and Intel.
+LinkedIn profile
+
+## Before you decide
+How is the price set?
+It depends on the size of your application and the number of AI actions that need rules. You approve the price before any work starts.
+Will testing disrupt our live system?
+We ask for a test copy, so the attacks run there and not on your live system. You can stop the test at any time.
+Do we need to change our code?
+Not for outside-in analysis. Agent control needs a small change to your application, and we guide your developer through it.
+Will our customer accept the report?
+Check with them first. Some large companies accept only testers they have already approved. You can send them our sample report when you ask.
+
+## Let us try first
+Tell us what your application does and who is asking about its security. We will reply with what we would test and what it would cost.
+Request a test
+Phone+91 80049 20400
+WhatsAppMessage us
+HoursMonday to Saturday, 10:00 to 19:00 India time
 
 
 ---
 
-URL: https://tensorshield.vercel.app/platform
+URL: https://www.tensorshield.in/platform
 Title: How It Works: Continuous AI Pentesting | TensorShield
 Summary: How TensorShield tests web apps and APIs continuously: discovery, multi-role testing, AI exploitation, proof and expert verification on every release.
 How it works
@@ -251,7 +272,7 @@ Book a free call +91 80049 20400
 
 ---
 
-URL: https://tensorshield.vercel.app/pricing
+URL: https://www.tensorshield.in/pricing
 Title: Pricing: Pentesting from ₹16,666/month | TensorShield
 Summary: Fixed, published prices. Continuous pentesting from ₹16,666 / $333 a month with your yearly pentest included.
 Pricing
@@ -339,7 +360,7 @@ Book a free call +91 80049 20400
 
 ---
 
-URL: https://tensorshield.vercel.app/solutions/startups
+URL: https://www.tensorshield.in/solutions/startups
 Title: Pentesting for Startups: Pass SOC 2, Win Deals | TensorShield
 Summary: Continuous AI pentesting for startups: pass SOC 2 and ISO 27001, answer security questionnaires with a signed report, and test every release.
 For startups
@@ -433,7 +454,7 @@ Book a free call +91 80049 20400
 
 ---
 
-URL: https://tensorshield.vercel.app/solutions/enterprise
+URL: https://www.tensorshield.in/solutions/enterprise
 Title: Continuous Pentesting for Growing Teams | TensorShield
 Summary: Continuous AI pentesting across every app and API in your portfolio, with a named analyst, expert-verified findings and audit evidence on demand.
 For growing teams
@@ -526,7 +547,7 @@ Book a free call +91 80049 20400
 
 ---
 
-URL: https://tensorshield.vercel.app/solutions/fintech
+URL: https://www.tensorshield.in/solutions/fintech
 Title: Fintech Penetration Testing for APIs | TensorShield
 Summary: Continuous pentesting for fintech: payment, lending and banking APIs tested every release for access-control and logic flaws. Signed VAPT reports.
 For fintech
@@ -620,7 +641,7 @@ Book a free call +91 80049 20400
 
 ---
 
-URL: https://tensorshield.vercel.app/solutions/healthtech
+URL: https://www.tensorshield.in/solutions/healthtech
 Title: Healthtech Penetration Testing | TensorShield
 Summary: Continuous pentesting for healthtech: patient portals and clinical APIs tested every release for data exposure. Signed reports for hospital reviews.
 For healthtech
@@ -714,7 +735,7 @@ Book a free call +91 80049 20400
 
 ---
 
-URL: https://tensorshield.vercel.app/compliance/soc-2-penetration-testing
+URL: https://www.tensorshield.in/compliance/soc-2-penetration-testing
 Title: SOC 2 Penetration Testing: Report in 7 Days | TensorShield
 Summary: SOC 2 penetration testing at a fixed $2,990 / ₹99,999 per app. Signed report and attestation letter in 5–7 days.
 SOC 2 penetration testing
@@ -780,7 +801,7 @@ Book a free call +91 80049 20400
 
 ---
 
-URL: https://tensorshield.vercel.app/compliance/iso-27001-penetration-testing
+URL: https://www.tensorshield.in/compliance/iso-27001-penetration-testing
 Title: ISO 27001 Penetration Testing: Report in 7 Days | TensorShield
 Summary: ISO 27001 penetration testing at a fixed $2,990 / ₹99,999 per app. Report mapped to Annex A 8.8 and 8.29 in 5–7 days.
 ISO 27001 penetration testing
@@ -831,7 +852,7 @@ Book a free call +91 80049 20400
 
 ---
 
-URL: https://tensorshield.vercel.app/vapt-india
+URL: https://www.tensorshield.in/vapt-india
 Title: VAPT Services in India: Fixed ₹99,999 | TensorShield
 Summary: Web app and API VAPT for Indian companies at a fixed ₹99,999 + GST. Expert-verified report and VAPT certificate in 5–7 business days.
 VAPT services in India
@@ -886,7 +907,7 @@ Book a free call +91 80049 20400
 
 ---
 
-URL: https://tensorshield.vercel.app/trust
+URL: https://www.tensorshield.in/trust
 Title: Trust & Safety: Guardrails and AI Disclosure | TensorShield
 Summary: How TensorShield keeps AI pentesting safe: network-enforced scope, non-destructive tests, kill switch, vaulted credentials, audit logs and full AI disclosure.
 Trust & safety
@@ -953,7 +974,7 @@ Book a free call +91 80049 20400
 
 ---
 
-URL: https://tensorshield.vercel.app/about
+URL: https://www.tensorshield.in/about
 Title: About TensorShield | Founded by Ashish Mishra
 Summary: TensorShield was founded by Ashish Mishra, with 15+ years in cybersecurity at Google and Intel, to make continuous, audit-grade pentesting accessible.
 About us
@@ -1000,7 +1021,7 @@ Book a free call +91 80049 20400
 
 ---
 
-URL: https://tensorshield.vercel.app/contact
+URL: https://www.tensorshield.in/contact
 Title: Contact TensorShield: Book a Free Call | TensorShield
 Summary: Book a free 20-minute call about continuous pentesting or a SOC 2 / ISO 27001 VAPT report. Call +91 80049 20400 or email tensorshield@gmail.com.
 Contact

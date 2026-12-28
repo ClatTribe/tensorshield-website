@@ -52,8 +52,9 @@ function toText(html) {
     .replace(/\n(#+ )/g, '\n\n$1');
 }
 
-const files = (await walk(DIST)).filter((f) => !/(_not-found|_global-error|404|500|\/legal\/)/.test(f));
-const key = (f) => relative(DIST, f).replace(/\.html$/, '');
+const HOME = new URL('../public/home.html', import.meta.url).pathname; // the home page is a standalone file
+const key = (f) => f === HOME ? 'index' : relative(DIST, f).replace(/\.html$/, '');
+const files = [HOME, ...(await walk(DIST))].filter((f) => !/^(_not-found|_global-error|404|500|legal\/)/.test(key(f)));
 files.sort((a, b) => (ORDER.indexOf(key(a)) + 1 || 99) - (ORDER.indexOf(key(b)) + 1 || 99));
 
 let out = `# TensorShield: full site content\n\nSource: ${SITE}\nGenerated: ${new Date().toISOString().slice(0, 10)}\n`;
