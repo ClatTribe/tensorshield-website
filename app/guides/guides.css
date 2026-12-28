@@ -1,0 +1,59 @@
+/* Guides: index and article pages */
+.pg-guides .g-hero { position: relative; overflow: hidden; padding: clamp(48px, 7vw, 84px) 0 36px; }
+.pg-guides .g-hero h1 { font-size: clamp(2.1rem, 4.8vw, 3.5rem); text-wrap: balance; }
+.pg-guides .crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0 0 24px; color: var(--dim); font-size: 0.9rem; }
+.pg-guides .crumbs li + li::before { content: '/'; margin-right: 8px; color: var(--dim); }
+.pg-guides .crumbs a { color: var(--muted); }
+.pg-guides .crumbs a:hover { color: var(--lime); }
+.pg-guides .g-lead { color: var(--muted); font-size: 1.125rem; margin: 20px 0 0; max-width: 640px; }
+.pg-guides .tldr { margin: 28px 0 18px; font-size: 1.12rem; line-height: 1.7; }
+.pg-guides .tldr p { margin: 0; }
+.pg-guides .byline { color: var(--dim); font-size: 0.9rem; margin: 0; }
+.pg-guides .byline a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.pg-guides .prose h2 { font-size: clamp(1.5rem, 3vw, 1.9rem); scroll-margin-top: 90px; }
+.pg-guides .prose .section-0 { margin-top: 0; }
+.pg-guides .prose th { color: var(--text); font-weight: 550; }
+.pg-guides .prose tbody th { font-size: 0.95rem; }
+.pg-guides .prose table { min-width: 520px; }
+.pg-guides .prose .sources { font-size: 0.95rem; }
+.pg-guides .g-cta { margin: 56px 0 0; }
+.pg-guides .g-cta h2 { font-size: 1.6rem; margin-bottom: 10px; }
+.pg-guides .g-cta .row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.pg-guides .g-related { margin-top: 56px; }
+.pg-guides .g-related h2 { font-size: 1.4rem; margin-bottom: 18px; }
+
+/* Links to guides, used on the home page too */
+.guide-links { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+.guide-links a { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 18px 4px; border-bottom: 1px solid var(--line); font-size: 1.08rem; font-weight: 550; transition: color 0.2s; }
+.guide-links a:hover { color: var(--lime); }
+.guide-links svg { flex: none; color: var(--lime); }
+
+/* Downloads and the tier calculator */
+.pg-guides .get { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; margin: 1.4em 0; }
+.pg-guides .prose .get .btn { color: var(--text); text-decoration: none; }
+.pg-guides .get span { color: var(--dim); font-size: 0.92rem; }
+.pg-guides .tier-calc { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 24px; margin: 1.4em 0; }
+.pg-guides .tier-calc label { display: grid; gap: 6px; align-content: space-between; font-size: 0.95rem; line-height: 1.4; color: var(--text); }
+.pg-guides .tier-calc select { width: 100%; min-width: 0; height: 46px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--line-2); background: var(--surface-3); color: var(--text); font: 0.95rem var(--font); }
+.pg-guides .tier-calc p { grid-column: 1 / -1; margin: 0; }
+.pg-guides .tier-calc .tier-out { padding: 14px 16px; border-radius: 10px; background: rgba(195, 255, 79, 0.07); color: var(--text); font-size: 1.02rem; }
+.pg-guides .tier-calc .tier-note { color: var(--dim); font-size: 0.85rem; }
+@media (max-width: 640px) { .pg-guides .tier-calc { grid-template-columns: minmax(0, 1fr); } }
+
+/* Sample report */
+.pg-guides .rep-meta { display: grid; grid-template-columns: 180px 1fr; margin: 0 0 1.6em; }
+.pg-guides .rep-meta dt, .pg-guides .rep-meta dd { margin: 0; padding: 11px 0; border-top: 1px solid var(--line); }
+.pg-guides .rep-meta dt { color: var(--dim); }
+.pg-guides .finding { margin: 28px 0; padding: clamp(20px, 3vw, 30px); border: 1px solid var(--line-2); border-radius: var(--r); background: var(--surface); }
+.pg-guides .finding h3 { margin: 10px 0 14px; font-size: 1.25rem; }
+.pg-guides .finding h4 { margin: 1.3em 0 0.4em; font-size: 0.98rem; letter-spacing: 0; }
+.pg-guides .finding p:last-child, .pg-guides .finding ol:last-child { margin-bottom: 0; }
+.pg-guides .prose code { font-family: var(--mono); font-size: 0.86em; overflow-wrap: anywhere; }
+.pg-guides .prose pre { padding: 14px 16px; border-radius: 10px; background: rgba(0, 0, 0, 0.4); border: 1px solid var(--line); font: 0.82rem/1.7 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.pg-guides .prose del { color: var(--crit); }
+.pg-guides .prose ins { color: var(--lime); text-decoration: none; }
+@media (max-width: 560px) { .pg-guides .rep-meta { grid-template-columns: 1fr; } .pg-guides .rep-meta dt { padding-bottom: 0; } .pg-guides .rep-meta dd { border-top: 0; padding-top: 2px; } }
+
+/* Groups on the guides index */
+.pg-guides .g-group + .g-group { margin-top: 56px; }
+.pg-guides .g-group h2 { margin-bottom: 18px; font-size: 1.5rem; }

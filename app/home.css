@@ -96,3 +96,8 @@
 .pg-home .reach-card > strong { font-size: 1.2rem; font-weight: 550; margin: 2px 0 20px; overflow-wrap: anywhere; }
 .pg-home .reach-card em { margin-top: auto; font-style: normal; justify-content: center; }
 @media (max-width: 720px) { .pg-home .reach { grid-template-columns: 1fr; } }
+
+/* Guides */
+.pg-home .guides-split { grid-template-columns: 0.8fr 1.2fr; align-items: start; }
+@media (max-width: 960px) { .pg-home .guides-split { grid-template-columns: minmax(0, 1fr); } }
+.pg-home .hero-more.left { text-align: left; margin-top: 28px; }

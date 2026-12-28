@@ -12,7 +12,7 @@ export default function LegalShell({ title, path, children }: { title: string; p
         <div className="container narrow rel">
           <span className="eyebrow">Legal</span>
           <h1>{title}</h1>
-          <p className="dim mono">Last updated {site.updated}</p>
+          <p className="dim mono">Last updated {site.legalUpdated}</p>
         </div>
       </section>
       <section className="section-tight" style={{ paddingTop: 0 }}>

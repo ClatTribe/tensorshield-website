@@ -6,7 +6,8 @@
     "dev": "next dev -p 4321",
     "build": "next build && node scripts/llms-full.mjs",
     "start": "next start -p 4321",
-    "og": "node scripts/og.mjs"
+    "og": "node scripts/og.mjs",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "engines": {
     "node": ">=20.9"

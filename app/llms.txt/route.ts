@@ -1,4 +1,5 @@
 // /llms.txt: a short, machine-readable summary for AI assistants and answer engines (llmstxt.org).
+import { guides, guidePath } from '@/lib/guides';
 import { site, SITE_URL } from '@/lib/site';
 
 export const dynamic = 'force-static';
@@ -9,7 +10,7 @@ export function GET() {
 
 > ${site.description}
 
-${site.name} is a security company based in ${site.country}. It serves companies that sell AI products, agencies that build AI apps for clients, and IT service providers (MSPs).
+${site.name} (tensorshield.in) is a security company based in ${site.country}. It is not connected to the 2025 research paper of the same name about protecting on-device AI models. It serves companies that sell AI products, agencies that build AI apps for clients, and IT service providers (MSPs).
 
 ## What we offer
 - Outside-in analysis: we look at what strangers can already see, then attack the app and its AI from the outside, show proof of what we got into, explain the fix and test again.
@@ -23,9 +24,17 @@ ${site.name} is a security company based in ${site.country}. It serves companies
 - Founder: ${site.founder.name}, ${site.founder.summary} (${site.founder.linkedin}).
 - Contact: ${site.email}, phone and WhatsApp ${site.phoneDisplay}.
 
+## Guides
+${guides.map((g) => `- [${g.h1}](${u(guidePath(g.slug))}): ${g.answer}`).join('\n')}
+
+## Examples and tools
+- [Sample report](${u('/sample-report')}): a full made-up report, with three problems, fixes and retest results.
+- [Two customer check](${u('/tools/two-customer-check.mjs')}): a script that checks whether one customer can read another's records through an API or AI chat.
+- [16 prompt injection tests](${u('/tools/prompt-injection-tests.csv')}): a spreadsheet of tests to run on your own app.
+
 ## Pages
 - [Home](${u('/')})
-- [Full text of the home page](${u('/llms-full.txt')})
+- [Full text of the home page and guides](${u('/llms-full.txt')})
 - [Privacy policy](${u('/legal/privacy')})
 - [Terms of service](${u('/legal/terms')})
 - [Cancellation and refunds](${u('/legal/refunds')})
