@@ -14,15 +14,16 @@ const csp = [
   'upgrade-insecure-requests',
 ].join('; ');
 
-// The site is one landing page plus the legal pages. Old addresses lead to the matching part of it.
+// The site is one landing page, the guides and the legal pages. Old addresses lead to the closest match.
+// They are permanent, so search engines pass the old address's standing to the new one.
 const moved: [string, string][] = [
   ['/platform', '/#services'],
   ['/solutions/:slug*', '/#clients'],
-  ['/compliance/:slug*', '/#compliance'],
-  ['/vapt-india', '/#compliance'],
+  ['/compliance/:slug*', '/guides/soc-2-iso-27001-ai-testing'],
+  ['/vapt-india', '/guides/ai-security-testing-vs-penetration-testing'],
   ['/trust', '/#care'],
   ['/about', '/#company'],
-  ['/pricing', '/#faq'],
+  ['/pricing', '/guides/ai-app-security-testing-cost'],
   ['/pricing.json', '/llms.txt'],
   ['/contact', '/#contact'],
 ];
@@ -30,7 +31,11 @@ const moved: [string, string][] = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   async redirects() {
-    return moved.map(([source, destination]) => ({ source, destination, permanent: false }));
+    return [
+      // One address only: the copy on Vercel's own address leads to the real site.
+      { source: '/:path*', has: [{ type: 'host' as const, value: 'tensorshield-website.vercel.app' }], destination: 'https://www.tensorshield.in/:path*', permanent: true },
+      ...moved.map(([source, destination]) => ({ source, destination, permanent: true })),
+    ];
   },
   async headers() {
     return [

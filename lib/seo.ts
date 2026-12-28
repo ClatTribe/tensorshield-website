@@ -2,17 +2,21 @@ import type { Metadata } from 'next';
 import { site, SITE_URL } from './site';
 
 // Per-page metadata: title, description, canonical, Open Graph and Twitter card.
-export function pageMeta({ title, description, path, absoluteTitle = false, noindex = false }: {
+export function pageMeta({ title, description, path, absoluteTitle = false, noindex = false, image = '/social.png', article }: {
   title: string; description: string; path: string; absoluteTitle?: boolean; noindex?: boolean;
+  image?: string; article?: { published: string; updated: string };
 }): Metadata {
   const fullTitle = absoluteTitle ? title : `${title} | ${site.name}`;
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
     alternates: { canonical: path },
-    robots: noindex ? { index: false } : undefined,
-    openGraph: { title: fullTitle, description, url: path, siteName: site.name, type: 'website', images: [{ url: '/social.png', width: 1200, height: 630 }] },
-    twitter: { card: 'summary_large_image', title: fullTitle, description, images: ['/social.png'] },
+    robots: noindex ? { index: false } : { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 },
+    openGraph: {
+      title: fullTitle, description, url: path, siteName: site.name, locale: 'en_IN', images: [{ url: image, width: 1200, height: 630, alt: title }],
+      ...(article ? { type: 'article', publishedTime: article.published, modifiedTime: article.updated } : { type: 'website' }),
+    },
+    twitter: { card: 'summary_large_image', title: fullTitle, description, images: [image] },
   };
 }
 

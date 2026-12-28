@@ -4,15 +4,17 @@ import ContinuousLoop, { LoopSteps } from '@/components/ContinuousLoop';
 import RuleGate from '@/components/RuleGate';
 import ReportSample from '@/components/ReportSample';
 import FAQ from '@/components/FAQ';
+import GuideLinks from '@/components/GuideLinks';
+import { topGuides } from '@/lib/guides';
 import JsonLd from '@/components/JsonLd';
-import { site } from '@/lib/site';
+import { site, SITE_URL } from '@/lib/site';
 import { pageMeta, orgId } from '@/lib/seo';
 import { WhatsAppButton, EmailButton, EmailChoices, QuickBar, waHref } from '@/components/ContactLinks';
 import '@/components/CTA.css';
 import './home.css';
 
-const title = 'TensorShield | We test AI apps for security problems and help fix them';
-const description = 'We test your AI app the way an attacker would, show you what we got into, and help you fix it. For AI companies, agencies and IT service providers.';
+const title = 'AI App Security Testing for Chatbots and Agents | TensorShield';
+const description = 'We attack your AI app, chatbot or agent before someone else does, show you what we got into and help you fix it. For AI companies, agencies and MSPs.';
 export const metadata = pageMeta({ title, absoluteTitle: true, description, path: '/' });
 
 const run: Line[] = [
@@ -55,21 +57,25 @@ const care = [
 ];
 
 const faqs = [
+  { q: 'What does TensorShield do?', a: 'TensorShield is a security company based in India. We test AI apps, chatbots and AI agents by attacking them with your permission. We show you proof of what we got into, help you fix it and test again. We also help you set fixed rules for what your AI can do.' },
+  { q: 'What do you test?', a: 'The web app, the API behind it and the AI itself. We check whether one customer can see another’s data, whether hidden instructions can mislead the AI, and whether it can be made to do something nobody approved.' },
+  { q: 'How is this different from a normal penetration test?', a: 'A normal penetration test looks at your website, API and servers, and may skip the AI. We also attack what the AI can be talked into, what it reads and what it can do.' },
   { q: 'What does it cost?', a: 'It depends on the size of your app and how many AI actions need limits. Tell us what you have built and we will give you a price. Nothing starts until you approve it.' },
   { q: 'Will this break our live app?', a: 'We ask for a test copy, so the attacks run there and not on your live app. You can stop the test at any time.' },
   { q: 'Do we need to change our code?', a: 'Not for the test itself. Agent control needs a small change to your app, and we guide your developer through it.' },
+  { q: 'What do you need from us to start?', a: 'A link to your app, a line about what it does and your written permission. If you have a test copy, two made-up customer accounts let us check that one cannot see the other’s data.' },
   { q: 'Will our customer accept the report?', a: 'Ask them first. Some large companies accept only testers they have already approved. You can send them our sample report when you ask.' },
 ];
 
-const schema = {
-  '@context': 'https://schema.org',
-  '@type': 'Service',
-  name: 'TensorShield security testing and agent control',
-  serviceType: 'Security testing and action control for AI applications',
-  provider: { '@id': orgId },
-  areaServed: 'Worldwide',
-  description,
-};
+const service = (id: string, name: string, serviceType: string, text: string) => ({
+  '@context': 'https://schema.org', '@type': 'Service', '@id': `${SITE_URL}/#${id}`, name, serviceType, description: text,
+  url: `${SITE_URL}/#${id}`, provider: { '@id': orgId }, areaServed: 'Worldwide',
+});
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${SITE_URL}/#webpage`, url: SITE_URL, name: title, description, inLanguage: 'en', dateModified: site.updated, isPartOf: { '@id': `${SITE_URL}/#website` }, about: { '@id': orgId } },
+  service('services', 'Outside-in analysis', 'AI application security testing', 'We look at what strangers can already see, attack the app, its API and its AI from the outside, show proof of what we got into, explain the fix and test again.'),
+  service('control', 'Agent control', 'Action rules for AI agents', 'Fixed rules for the actions an AI agent can take. Each action covered by a rule is allowed, held for a person to approve, or blocked.'),
+];
 
 export default function Home() {
   return (
@@ -169,10 +175,11 @@ export default function Home() {
               <li>A summary you can send to a customer without giving away how the attack works</li>
               <li>What we tested, what we didn’t, and what is now fixed</li>
             </ul>
+            <p className="hero-more left"><a href="/sample-report">Read the full sample report</a></p>
             <p className="standards">For your developers: we test against recognised security standards.{' '}
             <a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener">OWASP Top 10 for LLM Applications</a>
-            <a href="https://owasp.org/API-Security/editions/2023/en/0x11-t10/" target="_blank" rel="noopener">OWASP API Security Top 10</a>
-            <a href="https://owasp.org/www-project-web-security-testing-guide/" target="_blank" rel="noopener">OWASP Web Security Testing Guide</a>
+            <a href="https://api-security.owasp.org/editions/2023/en/0x11-t10/" target="_blank" rel="noopener">OWASP API Security Top 10</a>
+            <a href="https://owasp.org/projects/web-security-testing-guide" target="_blank" rel="noopener">OWASP Web Security Testing Guide</a>
           </p>
           </div>
           <div className="reveal" data-delay="1"><ReportSample /></div>
@@ -234,7 +241,7 @@ export default function Home() {
             <div className="rel">
               <span className="eyebrow">Who you work with</span>
               <h2>You talk to the person <span className="serif grad">who does the work.</span></h2>
-              <p className="muted">TensorShield is a security company based in India. We use proven open source security tools, check the results ourselves, and help you with the fixes.</p>
+              <p className="muted">TensorShield is a security company based in India that tests AI apps, chatbots and AI agents. We use proven open source security tools, check the results ourselves, and help you with the fixes.</p>
               <div className="founder-meta">
                 <div>
                   <strong>{site.founder.name}, Founder</strong>
@@ -244,6 +251,17 @@ export default function Home() {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="section divider" id="guides">
+        <div className="container split guides-split">
+          <div className="reveal">
+            <span className="eyebrow">Guides</span>
+            <h2>New to this? <span className="serif grad">Start here.</span></h2>
+            <p className="muted big">Plain answers to what people ask before they test an AI app.</p>
+          </div>
+          <div className="reveal" data-delay="1"><GuideLinks items={topGuides} /><p className="hero-more"><a href="/guides">See all guides</a></p></div>
         </div>
       </section>
 

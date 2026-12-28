@@ -31,5 +31,6 @@ export const site = {
     gstin: '',
     address: '',
   },
-  updated: '2026-12-28',
+  updated: '2026-12-29', // home page
+  legalUpdated: '2026-12-28', // legal pages
 };

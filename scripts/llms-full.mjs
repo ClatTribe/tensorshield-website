@@ -1,4 +1,4 @@
-// Post-build: flatten the home page's <main> into Markdown-ish text at public/llms-full.txt,
+// Post-build: flatten the <main> of the home page and guides into Markdown-ish text at public/llms-full.txt,
 // so AI assistants can read the whole site in one request without parsing HTML.
 // Commit the generated file: it is regenerated on every build.
 import { readdir, readFile, writeFile } from 'node:fs/promises';
@@ -22,16 +22,17 @@ const decode = (s) =>
   s.replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
     .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&#x27;/g, "'").replace(/&#(\d+);/g, (_, n) => String.fromCharCode(+n));
 
-// Remove decorative blocks marked with data-llms-skip (balanced <div> matching).
+// Remove blocks marked with data-llms-skip (balanced matching on the block's own tag).
 function stripSkipped(html) {
   let i;
-  while ((i = html.search(/<div[^>]*data-llms-skip/)) !== -1) {
-    const re = /<div\b|<\/div>/g;
+  while ((i = html.search(/<\w+[^>]*data-llms-skip/)) !== -1) {
+    const tag = html.slice(i).match(/^<(\w+)/)[1];
+    const re = new RegExp(`<${tag}\\b|</${tag}>`, 'g');
     re.lastIndex = i;
     let depth = 0, m, end = html.length;
     while ((m = re.exec(html))) {
-      depth += m[0] === '</div>' ? -1 : 1;
-      if (depth === 0) { end = m.index + 6; break; }
+      depth += m[0][1] === '/' ? -1 : 1;
+      if (depth === 0) { end = m.index + m[0].length; break; }
     }
     html = html.slice(0, i) + html.slice(end);
   }
@@ -52,7 +53,8 @@ function toText(html) {
 }
 
 const key = (f) => relative(DIST, f).replace(/\.html$/, '');
-const files = (await walk(DIST)).filter((f) => !/^(_not-found|_global-error|404|500|legal\/)/.test(key(f)));
+const files = (await walk(DIST)).filter((f) => !/^(_not-found|_global-error|404|500|legal\/)/.test(key(f)))
+  .sort((a, b) => (key(b) === 'index') - (key(a) === 'index') || key(a).localeCompare(key(b)));
 
 let out = `# TensorShield: full site content\n\nSource: ${SITE}\nGenerated: ${new Date().toISOString().slice(0, 10)}\n`;
 for (const f of files) {
