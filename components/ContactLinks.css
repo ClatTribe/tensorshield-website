@@ -1,5 +1,5 @@
 .em-wrap { position: relative; display: inline-flex; }
-.em-pop { position: absolute; z-index: 30; top: calc(100% + 10px); left: 50%; transform: translateX(-50%); width: 330px; max-width: calc(100vw - 32px); padding: 16px; border-radius: 16px; background: #141821; border: 1px solid var(--line-2); box-shadow: 0 24px 60px -12px #000; text-align: left; }
+.em-pop { position: absolute; z-index: 30; bottom: calc(100% + 10px); left: 50%; transform: translateX(-50%); width: 330px; max-width: calc(100vw - 32px); padding: 16px; border-radius: 16px; background: #141821; border: 1px solid var(--line-2); box-shadow: 0 24px 60px -12px #000; text-align: left; }
 .em-pop strong { display: block; margin-bottom: 12px; font-weight: 550; }
 .em-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .em-choices a, .em-choices button { min-height: 44px; display: flex; align-items: center; justify-content: center; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line-2); background: rgba(255, 255, 255, 0.04); color: var(--text); font: 500 0.9rem var(--font); cursor: pointer; transition: border-color 0.2s, background 0.2s; }
