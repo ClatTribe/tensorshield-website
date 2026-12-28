@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import Logo from './Logo';
 import Icon from './Icon';
 import { cx } from '@/lib/cx';
+import { site } from '@/lib/site';
 import './Nav.css';
 
 // Sections of the landing page. From a legal page the same links lead back to it.
@@ -31,6 +32,14 @@ export default function Nav() {
   useEffect(() => setOpen(false), [path]);
 
   return (
+    <>
+    {site.news.text && (
+      <a className="ts-announce" href={to(site.news.section)}>
+        <span className="chip-new">{site.news.tag}</span>
+        <span>{site.news.text}</span>
+        <Icon name="arrow" size={14} />
+      </a>
+    )}
     <header className={cx('ts-nav', { scrolled: scrolled || open })}>
       <div className="container nav-inner">
         <Link href="/" className="nav-logo" aria-label="TensorShield home">
@@ -58,5 +67,6 @@ export default function Nav() {
         </div>
       )}
     </header>
+    </>
   );
 }

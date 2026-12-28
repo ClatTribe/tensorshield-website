@@ -30,6 +30,7 @@ npm run og         # re-render public/social.png after changing the headline
 
 | What | File |
 |---|---|
+| News strip at the top of the page (`news`) | `lib/site.ts` |
 | Phone, email, founder, company identifiers (CIN, GSTIN, address) | `lib/site.ts` |
 | Colours, fonts, spacing tokens | `app/globals.css` (`:root`) |
 | Home page | `app/page.tsx` + `app/home.css` |
