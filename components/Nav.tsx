@@ -27,11 +27,11 @@ const links: NavItem[] = [
 ];
 
 const homeLinks = [
+  { href: '#risks', label: 'Is this for you?' },
   { href: '#services', label: 'How it works' },
   { href: '#control', label: 'Agent control' },
   { href: '#report', label: 'Sample report' },
-  { href: '#clients', label: 'Who it is for' },
-  { href: '#compliance', label: 'Compliance' },
+  { href: '#clients', label: 'Who we help' },
 ];
 
 export default function Nav() {
@@ -96,7 +96,7 @@ export default function Nav() {
 
           <div className="nav-cta">
             {home ? (
-              <a href="#contact" className="btn btn-primary btn-sm">Request a test <Icon name="arrow" /></a>
+              <a href="#contact" className="btn btn-primary btn-sm">Contact us</a>
             ) : (
               <Link href="/contact" className="btn btn-primary btn-sm">
                 <span className="cta-long">Book a free call</span><span className="cta-short">Book a call</span> <Icon name="arrow" />
@@ -112,7 +112,7 @@ export default function Nav() {
           <div className="mobile">
             <div className="container">
               {homeLinks.map((l) => <a href={l.href} key={l.href} onClick={() => setOpen(false)}>{l.label}</a>)}
-              <a href="#contact" className="btn btn-primary btn-block" onClick={() => setOpen(false)}>Request a test</a>
+              <a href="#contact" className="btn btn-primary btn-block" onClick={() => setOpen(false)}>Contact us</a>
             </div>
           </div>
         )}
