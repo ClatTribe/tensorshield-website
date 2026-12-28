@@ -18,7 +18,7 @@ export default function Privacy() {
       <table>
         <thead><tr><th>Data</th><th>Purpose</th><th>Basis</th></tr></thead>
         <tbody>
-          <tr><td>Name, work email, company, phone, country, and details you submit in our contact form</td><td>Responding to your enquiry, scoping and quoting</td><td>Your consent; steps prior to a contract</td></tr>
+          <tr><td>Your name, email, phone number, company and anything else you send us by email, WhatsApp or phone</td><td>Responding to your enquiry, scoping and quoting</td><td>Your consent; steps prior to a contract</td></tr>
           <tr><td>Customer contact and billing details</td><td>Delivering services, invoicing, tax compliance</td><td>Contract; legal obligation</td></tr>
           <tr><td>Engagement data (scope, test-account credentials, findings, evidence)</td><td>Performing authorised security testing and reporting</td><td>Contract</td></tr>
           <tr><td>Basic, cookieless usage analytics (pages viewed, referrer, approximate country)</td><td>Improving the website</td><td>Legitimate use; no personal profiles are built</td></tr>
@@ -27,10 +27,10 @@ export default function Privacy() {
       <p>We do not sell personal data, and we do not use your data, or data from your systems, to train AI models.</p>
 
       <h2>2. Cookies</h2>
-      <p>This website does not use advertising or tracking cookies. Your currency preference may be stored in your browser’s local storage, which you can clear at any time.</p>
+      <p>This website does not use advertising or tracking cookies.</p>
 
       <h2>3. Sharing and sub-processors</h2>
-      <p>We share personal data only with service providers who help us operate, such as hosting, email delivery, infrastructure and AI model providers, under contracts that require them to protect it. For customer engagements, all sub-processors are listed in the data processing agreement before testing begins. We may disclose data where required by law.</p>
+      <p>We share personal data only with service providers who help us operate, such as hosting, email delivery, infrastructure and AI model providers, under contracts that require them to protect it. If you message us on WhatsApp, WhatsApp also handles your message under its own privacy policy. For customer engagements, all sub-processors are listed in the data processing agreement before testing begins. We may disclose data where required by law.</p>
 
       <h2>4. International transfers</h2>
       <p>We are based in India. Where data is transferred outside India or the EEA, we use appropriate safeguards and comply with any restrictions notified under applicable law.</p>
@@ -39,7 +39,7 @@ export default function Privacy() {
       <p>Enquiry data is kept for up to 24 months unless you become a customer. Engagement data is retained for the period agreed in your contract and then securely deleted. Billing records are kept as required by tax law.</p>
 
       <h2>6. Security</h2>
-      <p>We protect data with encryption in transit and at rest, access controls, vaulted credential storage, logging and isolation of each customer’s testing environment.</p>
+      <p>We protect data with encryption in transit and at rest and access controls. We ask for test accounts and made-up records, so that we handle as little real data as possible.</p>
 
       <h2>7. Your rights</h2>
       <p>You may request access to, correction of, or erasure of your personal data, withdraw consent at any time, and nominate another person to exercise your rights. EU/UK residents also have rights to restriction, objection and portability. To exercise these rights, email <a href={`mailto:${site.email}?subject=Privacy%20request`}>{site.email}</a> with the subject “Privacy request”.</p>

@@ -13,12 +13,7 @@ import './home.css';
 
 const title = 'TensorShield | We test AI apps for security problems and help fix them';
 const description = 'We test your AI app the way an attacker would, show you what we got into, and help you fix it. For AI companies, agencies and IT service providers.';
-const meta = pageMeta({ title, absoluteTitle: true, description, path: '/' });
-export const metadata = {
-  ...meta,
-  openGraph: { ...meta.openGraph, images: [{ url: '/og-home.png', width: 1200, height: 630 }] },
-  twitter: { ...meta.twitter, images: ['/og-home.png'] },
-};
+export const metadata = pageMeta({ title, absoluteTitle: true, description, path: '/' });
 
 const run: Line[] = [
   { t: 'look', c: 'cyan', m: 'Found an old test site that anyone can open.' },
@@ -96,6 +91,7 @@ export default function Home() {
           </div>
           <p className="hero-more rise" style={{ animationDelay: '.14s' }}><a href="#report">See a sample report</a></p>
           <ul className="hero-ticks rise" style={{ animationDelay: '.18s' }}>
+            <li><Icon name="shield-check" size={16} /> <span>Built by an ex-Googler</span></li>
             <li><Icon name="check" size={16} /> <span>You approve the price before we start</span></li>
             <li><Icon name="check" size={16} /> <span>We test only with your permission</span></li>
             <li><Icon name="check" size={16} /> <span>We check that the fixes work</span></li>
@@ -220,7 +216,7 @@ export default function Home() {
               <p className="fine">Your SOC&nbsp;2 report or ISO&nbsp;27001 certificate is issued by an independent auditor.</p>
             </div>
           </div>
-          <h2 className="care-h reveal">How we look after <span className="serif grad">your data.</span></h2>
+          <h2 className="care-h reveal" id="care">How we look after <span className="serif grad">your data.</span></h2>
           <div className="grid g4">
             {care.map((c, i) => (
               <div className="card reveal" data-delay={String(i)} key={c.t}><div className="icon-tile"><Icon name={c.icon} /></div><h3>{c.t}</h3><p>{c.d}</p></div>
@@ -251,7 +247,7 @@ export default function Home() {
         </div>
       </section>
 
-      <FAQ items={faqs} title="Before you decide" eyebrow="Questions" askHref="#contact" />
+      <FAQ items={faqs} title="Before you decide" eyebrow="Questions" />
 
       <section className="section-tight ts-cta" id="contact">
         <div className="container">

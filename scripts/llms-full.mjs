@@ -1,4 +1,4 @@
-// Post-build: flatten every prerendered page's <main> into Markdown-ish text at public/llms-full.txt,
+// Post-build: flatten the home page's <main> into Markdown-ish text at public/llms-full.txt,
 // so AI assistants can read the whole site in one request without parsing HTML.
 // Commit the generated file: it is regenerated on every build.
 import { readdir, readFile, writeFile } from 'node:fs/promises';
@@ -7,7 +7,6 @@ import { join, relative } from 'node:path';
 const DIST = new URL('../.next/server/app/', import.meta.url).pathname;
 const OUT = new URL('../public/llms-full.txt', import.meta.url).pathname;
 const SITE = (process.env.SITE_URL ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'https://tensorshield.vercel.app')).replace(/\/$/, '');
-const ORDER = ['index', 'platform', 'pricing', 'solutions/startups', 'solutions/enterprise', 'solutions/fintech', 'solutions/healthtech', 'compliance/soc-2-penetration-testing', 'compliance/iso-27001-penetration-testing', 'vapt-india', 'trust', 'about', 'contact'];
 
 async function walk(dir) {
   const out = [];
@@ -54,7 +53,6 @@ function toText(html) {
 
 const key = (f) => relative(DIST, f).replace(/\.html$/, '');
 const files = (await walk(DIST)).filter((f) => !/^(_not-found|_global-error|404|500|legal\/)/.test(key(f)));
-files.sort((a, b) => (ORDER.indexOf(key(a)) + 1 || 99) - (ORDER.indexOf(key(b)) + 1 || 99));
 
 let out = `# TensorShield: full site content\n\nSource: ${SITE}\nGenerated: ${new Date().toISOString().slice(0, 10)}\n`;
 for (const f of files) {

@@ -14,8 +14,24 @@ const csp = [
   'upgrade-insecure-requests',
 ].join('; ');
 
+// The site is one landing page plus the legal pages. Old addresses lead to the matching part of it.
+const moved: [string, string][] = [
+  ['/platform', '/#services'],
+  ['/solutions/:slug*', '/#clients'],
+  ['/compliance/:slug*', '/#compliance'],
+  ['/vapt-india', '/#compliance'],
+  ['/trust', '/#care'],
+  ['/about', '/#company'],
+  ['/pricing', '/#faq'],
+  ['/pricing.json', '/llms.txt'],
+  ['/contact', '/#contact'],
+];
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  async redirects() {
+    return moved.map(([source, destination]) => ({ source, destination, permanent: false }));
+  },
   async headers() {
     return [
       {
@@ -31,7 +47,7 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: '/(llms.txt|llms-full.txt|pricing.json)',
+        source: '/(llms.txt|llms-full.txt)',
         headers: [{ key: 'Access-Control-Allow-Origin', value: '*' }],
       },
     ];

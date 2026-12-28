@@ -30,7 +30,7 @@
 .pg-home .fine { color: var(--dim); font-size: 0.88rem; }
 .pg-home h2 { text-wrap: balance; }
 .pg-home h1 .serif, .pg-home h2 .serif { display: inline-block; padding-right: 0.08em; }
-.pg-home section[id] { scroll-margin-top: 72px; }
+.pg-home section[id], .pg-home #care { scroll-margin-top: 72px; }
 
 /* Example run in the hero: long lines wrap instead of being cut off */
 .pg-home .ts-console .console-body { font-size: 0.9rem; min-height: 0; padding-bottom: 14px; }
