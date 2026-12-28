@@ -5,7 +5,7 @@ import './FAQ.css';
 
 export type QA = { q: string; a: string };
 
-export default function FAQ({ items, title = 'Questions, answered', eyebrow = 'FAQ' }: { items: QA[]; title?: string; eyebrow?: string }) {
+export default function FAQ({ items, title = 'Questions, answered', eyebrow = 'FAQ', askHref = '/contact' }: { items: QA[]; title?: string; eyebrow?: string; askHref?: string }) {
   return (
     <section className="section ts-faq" id="faq">
       <div className="container faq-wrap">
@@ -13,7 +13,7 @@ export default function FAQ({ items, title = 'Questions, answered', eyebrow = 'F
           <span className="eyebrow">{eyebrow}</span>
           <h2>{title}</h2>
           <p className="muted">
-            Can’t find what you need? <Link className="link-arrow" href="/contact">Ask us directly</Link>
+            Can’t find what you need? <Link className="link-arrow" href={askHref}>Ask us directly</Link>
           </p>
         </div>
         <div className="faq-list">

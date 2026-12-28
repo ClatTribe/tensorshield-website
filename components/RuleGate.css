@@ -1,0 +1,36 @@
+.ts-gate { --cyc: 10s; border: 1px solid var(--line-2); border-radius: 20px; background: linear-gradient(180deg, rgba(20, 24, 33, 0.95), rgba(10, 12, 16, 0.98)); box-shadow: 0 40px 100px -40px #000, 0 0 90px -30px rgba(70, 227, 255, 0.25); overflow: hidden; }
+.ts-gate .tg-head, .ts-gate .tg-row { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(90px, 1fr) 136px; gap: 16px; align-items: center; padding: 0 22px; }
+.ts-gate .tg-head { min-height: 46px; font-size: 0.74rem; color: var(--dim); border-bottom: 1px solid var(--line); }
+.ts-gate .tg-mid { text-align: center; color: var(--lime); }
+.ts-gate .tg-row { min-height: 72px; border-bottom: 1px solid var(--line); animation: tg-row var(--cyc) var(--d) infinite; }
+.ts-gate .tg-act { font-size: 0.98rem; line-height: 1.35; }
+.ts-gate .tg-track { position: relative; align-self: stretch; }
+.ts-gate .tg-track::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; border-top: 1.5px dashed rgba(255, 255, 255, 0.16); }
+.ts-gate .tg-track b { position: absolute; left: 50%; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; background: var(--lime); box-shadow: 0 0 16px rgba(195, 255, 79, 0.55); }
+.ts-gate .tg-track i { position: absolute; top: 50%; left: 0; width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; border-radius: 50%; background: #fff; opacity: 0; animation: tg-pass var(--cyc) var(--d) infinite; }
+.ts-gate .wait .tg-track i { animation-name: tg-wait; }
+.ts-gate .stop .tg-track i { animation-name: tg-stop; }
+.ts-gate .tg-out { justify-self: start; padding: 5px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 550; white-space: nowrap; border: 1px solid transparent; }
+.ts-gate .pass .tg-out { color: var(--lime); background: rgba(195, 255, 79, 0.1); }
+.ts-gate .wait .tg-out { color: var(--med); background: rgba(255, 210, 76, 0.1); }
+.ts-gate .stop .tg-out { color: var(--crit); background: rgba(255, 92, 122, 0.12); }
+.ts-gate .tg-out { animation: tg-out var(--cyc) var(--d) infinite; }
+.ts-gate .tg-foot { margin: 0; padding: 16px 22px; color: var(--muted); font-size: 0.88rem; }
+.ts-gate .tg-foot .mono { color: var(--cyan); font-size: 0.76rem; margin-right: 8px; }
+@keyframes tg-row { 0%, 22% { background: rgba(255, 255, 255, 0.035); } 27%, 100% { background: transparent; } }
+@keyframes tg-out { 0%, 9% { border-color: transparent; } 12%, 23% { border-color: currentColor; } 28%, 100% { border-color: transparent; } }
+@keyframes tg-pass { 0% { left: 0; opacity: 0; } 2% { opacity: 1; } 9% { left: 50%; background: #fff; } 10% { background: var(--lime); } 18% { left: 100%; opacity: 1; background: var(--lime); } 21%, 100% { left: 100%; opacity: 0; background: var(--lime); } }
+@keyframes tg-wait { 0% { left: 0; opacity: 0; } 2% { opacity: 1; } 9% { left: calc(50% - 12px); background: #fff; } 10%, 22% { left: calc(50% - 12px); opacity: 1; background: var(--med); box-shadow: 0 0 16px var(--med); } 25%, 100% { left: calc(50% - 12px); opacity: 0; background: var(--med); } }
+@keyframes tg-stop { 0% { left: 0; opacity: 0; } 2% { opacity: 1; } 9% { left: calc(50% - 12px); background: #fff; } 10%, 22% { left: calc(50% - 12px); opacity: 1; background: var(--crit); box-shadow: 0 0 20px var(--crit); } 25%, 100% { left: calc(50% - 12px); opacity: 0; background: var(--crit); } }
+@media (max-width: 620px) {
+  .ts-gate .tg-head { display: none; }
+  .ts-gate .tg-row { grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding: 16px 18px 6px; }
+  .ts-gate .tg-track { grid-column: 1 / -1; grid-row: 2; height: 34px; margin-top: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ts-gate .tg-row, .ts-gate .tg-out, .ts-gate .tg-track i { animation: none; }
+  .ts-gate .tg-track i { opacity: 1; left: calc(50% - 12px); }
+  .ts-gate .pass .tg-track i { left: 92%; background: var(--lime); }
+  .ts-gate .wait .tg-track i { background: var(--med); }
+  .ts-gate .stop .tg-track i { background: var(--crit); }
+}

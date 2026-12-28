@@ -12,7 +12,7 @@ export const site = {
   positioning: 'Security at machine speed',
   description:
     'TensorShield runs continuous AI-driven penetration testing on your web apps and APIs, proves what is exploitable, and delivers SOC 2 and ISO 27001-ready VAPT reports on demand, reviewed and signed by a senior security engineer.',
-  email: 'tensorshield@gmail.com',
+  email: 'hello@tensorshield.in',
   phoneDisplay: '+91 80049 20400',
   phoneE164: '+918004920400',
   whatsapp: 'https://wa.me/918004920400',

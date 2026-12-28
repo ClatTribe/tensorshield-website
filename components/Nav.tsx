@@ -26,10 +26,19 @@ const links: NavItem[] = [
   { href: '/about', label: 'About' },
 ];
 
+const homeLinks = [
+  { href: '#risks', label: 'Is this for you?' },
+  { href: '#services', label: 'How it works' },
+  { href: '#control', label: 'Agent control' },
+  { href: '#report', label: 'Sample report' },
+  { href: '#clients', label: 'Who we help' },
+];
+
 export default function Nav() {
   const path = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const home = path === '/';
   const isActive = (href?: string) => !!href && (path === href || path.startsWith(href + '/'));
 
   useEffect(() => {
@@ -42,13 +51,13 @@ export default function Nav() {
 
   return (
     <>
-      <Link className="ts-announce" href="/pricing">
+      {!home && <Link className="ts-announce" href="/pricing">
         <span className="chip-new">Continuous</span>
         <span>
           Every release pentested, from <Price value={continuous.price} />/month. SOC 2 &amp; ISO 27001 report included
         </span>
         <Icon name="arrow" size={14} />
-      </Link>
+      </Link>}
 
       <header className={cx('ts-nav', { scrolled: scrolled || open })}>
         <div className="container nav-inner">
@@ -57,7 +66,7 @@ export default function Nav() {
           </Link>
 
           <nav className="nav-links" aria-label="Primary">
-            {links.map((l) =>
+            {home ? homeLinks.map((l) => <a href={l.href} key={l.href} className="nav-link">{l.label}</a>) : links.map((l) =>
               l.mega ? (
                 <div className="dd" key={l.label}>
                   <button className={cx('nav-link', { active: allChildren.some((c) => isActive(c.href)) })} aria-haspopup="true">
@@ -86,16 +95,28 @@ export default function Nav() {
           </nav>
 
           <div className="nav-cta">
-            <Link href="/contact" className="btn btn-primary btn-sm">
-              <span className="cta-long">Book a free call</span><span className="cta-short">Book a call</span> <Icon name="arrow" />
-            </Link>
+            {home ? (
+              <a href="#contact" className="btn btn-primary btn-sm">Contact us</a>
+            ) : (
+              <Link href="/contact" className="btn btn-primary btn-sm">
+                <span className="cta-long">Book a free call</span><span className="cta-short">Book a call</span> <Icon name="arrow" />
+              </Link>
+            )}
             <button className="burger" aria-label="Open menu" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
               <Icon name={open ? 'x' : 'menu'} size={22} />
             </button>
           </div>
         </div>
 
-        {open && (
+        {open && home && (
+          <div className="mobile">
+            <div className="container">
+              {homeLinks.map((l) => <a href={l.href} key={l.href} onClick={() => setOpen(false)}>{l.label}</a>)}
+              <a href="#contact" className="btn btn-primary btn-block" onClick={() => setOpen(false)}>Contact us</a>
+            </div>
+          </div>
+        )}
+        {open && !home && (
           <div className="mobile">
             <div className="container">
               <Link href="/platform">How it works</Link>
