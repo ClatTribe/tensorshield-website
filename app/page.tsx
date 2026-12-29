@@ -62,6 +62,13 @@ const service = (id: string, name: string, serviceType: string, text: string) =>
 });
 const schema = [
   { '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${SITE_URL}/#webpage`, url: SITE_URL, name: title, description, inLanguage: 'en', dateModified: site.updated, isPartOf: { '@id': `${SITE_URL}/#website` }, about: { '@id': orgId } },
+  {
+    '@context': 'https://schema.org', '@type': 'VideoObject', '@id': `${SITE_URL}/#film`, name: 'He asked nicely', url: `${SITE_URL}/#film`, inLanguage: 'en',
+    description: 'A 53 second film about an AI assistant that can open everything, and a stranger who gets in with one polite email. Inspired by real attacks.',
+    thumbnailUrl: [`${SITE_URL}/film/he-asked-nicely.webp`], contentUrl: `${SITE_URL}/film/he-asked-nicely.mp4`, uploadDate: '2026-12-29T23:05:00+05:30', duration: 'PT53S', width: 720, height: 1280,
+    transcript: 'You gave me all the keys. Then, a stranger asked me, nicely. Yes. For the bank, he needed your password. Hi, it’s me. I’m locked out again. That wasn’t you. That was me. Now, he was you. Yes. Yes. And then, he stopped. He works for TensorShield. You hired him. He showed you how he got in. You fixed it. Then, he sent me the same email. This time, I said, no. Get hacked. By us. First.',
+    publisher: { '@id': orgId },
+  },
   service('services', 'Outside-in analysis', 'AI application security testing', 'We look at what strangers can already see, attack the app, its API and its AI from the outside, show proof of what we got into, explain the fix and test again.'),
   service('control', 'Agent control', 'Action rules for AI agents', 'Fixed rules for the actions an AI agent can take. Each action covered by a rule is allowed, held for a person to approve, or blocked.'),
 ];
@@ -82,7 +89,7 @@ export default function Home() {
 
       <section className="section" id="risks">
         <div className="container">
-          <h2><span>If your AI does any of these, </span><span>get it tested.</span></h2>
+          <h2><span>If your app does any of these, </span><span>get it tested.</span></h2>
           <dl className="says cards">
             {risks.map((c) => <div key={c.t}><dt>{c.t}.</dt><dd>{c.d}</dd></div>)}
           </dl>
@@ -94,7 +101,7 @@ export default function Home() {
           <Film />
           <div>
             <h2><span>He didn’t break in. </span><span>He asked.</span></h2>
-            <p className="muted big">If your AI reads email and can open your files, one message may be all it takes. See how it happens.</p>
+            <p className="muted big">If your app’s AI reads email and can open your files, one message may be all it takes. See how it happens.</p>
             <p className="film-true">Inspired by real attacks</p>
           </div>
         </div>
@@ -103,7 +110,7 @@ export default function Home() {
       <section className="section" id="services">
         <div className="container">
           <h2><span>We find the problems. </span><span>You get help fixing them.</span></h2>
-          <p className="muted big">We test from the outside, the way a stranger on the internet would. You don’t need to share your code to start.</p>
+          <p className="muted big">TensorShield does security testing for AI apps, chatbots and AI agents. We work from the outside, the way a stranger on the internet would, so you don’t need to share your code to start.</p>
           <ol className="steps">
             {steps.map((s) => <li key={s.t}><h3>{s.t}</h3><p>{s.d}</p></li>)}
           </ol>
@@ -150,7 +157,6 @@ export default function Home() {
         <div className="container split">
           <div>
             <h2>Working towards SOC&nbsp;2 or ISO&nbsp;27001?</h2>
-            <p className="muted big">Talk to us. Your auditor will ask how your app is tested and what you do when a problem is found. Our reports help you answer.</p>
             <WhatsAppButton className="btn btn-ghost" label="Ask us about compliance" />
           </div>
           <div>

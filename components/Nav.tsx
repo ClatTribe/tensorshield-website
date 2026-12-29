@@ -12,7 +12,6 @@ const links = [
   { id: 'risks', label: 'Is this for you?' },
   { id: 'services', label: 'How it works' },
   { id: 'control', label: 'Agent control' },
-  { id: 'report', label: 'Sample report' },
   { id: 'clients', label: 'Who we help' },
 ];
 // Pages of their own, for people who are not buying a test.

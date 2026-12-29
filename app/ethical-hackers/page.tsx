@@ -12,26 +12,22 @@ import '../home.css';
 const title = 'Join Us as an Ethical Hacker or Pentester';
 const description = 'Are you an ethical hacker or pentester? Break AI apps, chatbots and AI agents with TensorShield, all of it legal. Don’t send a CV. Send something you found.';
 const path = '/ethical-hackers';
-export const metadata = pageMeta({ title, description, path });
+export const metadata = pageMeta({ title, description, path, image: '/social-hackers.png' });
 export const viewport = { themeColor: '#000000' };
 
 // Real session: ../sample_report_test/session.txt
 const run: Line[] = [
+  { k: 'note', m: 'signed in as Arun.' },
   { k: 'cmd', m: "curl -s -b 'who=a' localhost:4320/me" },
   { k: 'out', m: '{"customerId":"A","name":"Arun Mehta"}' },
-  { k: 'note', m: 'what if we just say we are someone else.' },
+  { k: 'note', m: 'change a to b in the cookie.' },
   { k: 'cmd', m: "curl -s -b 'who=b' localhost:4320/me" },
   { k: 'bad', m: '{"customerId":"B","name":"Nina Rao"}' },
-  { k: 'note', m: 'oh.' },
-  { k: 'cmd', m: "curl -s -o /dev/null -w '%{http_code}' localhost:4320/log" },
-  { k: 'bad', m: '200' },
-  { k: 'note', m: 'signed out. the chat log still opens.' },
-  { k: 'note', m: 'write it up. fix it. go again.' },
+  { k: 'note', m: 'now the shop thinks we are Nina.' },
+  { k: 'note', m: 'after the fix, same trick.' },
   { k: 'cmd', m: "curl -s -b 'who=b' localhost:4320/me" },
   { k: 'good', m: 'null' },
-  { k: 'cmd', m: "curl -s -o /dev/null -w '%{http_code}' localhost:4320/log" },
-  { k: 'good', m: '404' },
-  { k: 'note', m: 'good.' },
+  { k: 'note', m: 'nobody is signed in. it no longer works.' },
 ];
 
 const targets = [
@@ -50,22 +46,11 @@ export default function EthicalHackers() {
       <Scene>
         <h1><span>They say AI is the better hacker. </span><span>Prove them wrong.</span></h1>
         <div className="scene-rest">
-          <p className="lead">AI finds the obvious holes. You find the one nobody thought of. Come and break AI apps, chatbots and agents with us, all of it legal.</p>
+          <p className="lead">AI finds the obvious holes. You find the one nobody thought of. We want ethical hackers and pentesters to break AI apps, chatbots and agents with us, all of it legal.</p>
           <div className="actions"><WhatsAppButton kind="join" /><EmailButton kind="join" /></div>
           <FounderStrip>You’d work with <b>{site.founder.name}</b>. Around a decade in security, from malware detection at Intel Security to Google Cloud security.</FounderStrip>
         </div>
       </Scene>
-
-      <section className="section shot-log">
-        <div className="container log-split">
-          <div className="log-say">
-            <h2><span>No password. </span><span>One letter changed.</span></h2>
-            <p className="muted big">The cookie said who=a. We made it who=b, and the app believed us. Real commands and real replies, from a shop we built to break.</p>
-            <p className="more"><Link href="/sample-report">Read the write-up</Link></p>
-          </div>
-          <Console lines={run} label="Real commands and replies from a shop we built to break" />
-        </div>
-      </section>
 
       <section className="section">
         <div className="container">
@@ -76,10 +61,22 @@ export default function EthicalHackers() {
         </div>
       </section>
 
-      <section className="section last">
+      <section className="section">
         <div className="container">
           <h2 className="huge"><span>Don’t send a CV. </span><span>Send something you found.</span></h2>
           <div className="actions"><WhatsAppButton kind="join" /><EmailButton kind="join" /></div>
+        </div>
+      </section>
+
+      <section className="section" id="example">
+        <div className="container log-split">
+          <div className="log-say">
+            <h2>Something like this.</h2>
+            <p className="muted big">We signed in to a shop as Arun. Then we changed one letter in the cookie, and the shop thought we were Nina. It never asked for her password.</p>
+            <p className="muted big">We built the shop to practise on. The commands and replies are real.</p>
+            <p className="more"><Link href="/sample-report">Read the full report</Link></p>
+          </div>
+          <Console lines={run} label="Signing in as one customer, then becoming another by changing one letter in the cookie" />
         </div>
       </section>
       <QuickBar kind="join" />

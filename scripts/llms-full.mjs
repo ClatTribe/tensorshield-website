@@ -45,7 +45,8 @@ function toText(html) {
     main
       .replace(/<(script|style|svg|form)[\s\S]*?<\/\1>/g, '')
       .replace(/<h1[^>]*>/g, '\n# ').replace(/<h2[^>]*>/g, '\n\n## ').replace(/<h3[^>]*>/g, '\n\n### ')
-      .replace(/<li[^>]*>/g, '\n- ').replace(/<(p|tr|summary|div)[^>]*>/g, '\n').replace(/<\/t[dh]>/g, ' | ')
+      .replace(/(<\/(?:a|b|button|span|dt|dd)>)(?=<(?:a|button|span|div)\b)/g, '$1 ')
+      .replace(/<(li|dt)\b[^>]*>/g, '\n- ').replace(/<dd[^>]*>/g, ' ').replace(/<(p|tr|summary|div)[^>]*>/g, '\n').replace(/<\/t[dh]>/g, ' | ')
       .replace(/<br[^>]*>/g, '\n').replace(/<[^>]+>/g, '')
   )
     .split('\n').map((l) => l.replace(/\s+/g, ' ').trim()).filter(Boolean).join('\n')

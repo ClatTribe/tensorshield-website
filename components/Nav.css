@@ -20,3 +20,6 @@
 }
 .ts-nav .cta-short { display: none; }
 @media (max-width: 520px) { .ts-nav .cta-long { display: none; } .ts-nav .cta-short { display: inline; } .ts-nav .nav-cta .btn { padding: 0 12px; } .ts-nav .nav-cta .btn svg { display: none; } }
+.ts-nav .nav-logo svg { flex: none; }
+/* Very small phones: the bar at the bottom already has both contact buttons */
+@media (max-width: 350px) { .ts-nav .nav-cta .btn { display: none; } }
