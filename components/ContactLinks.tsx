@@ -6,14 +6,23 @@ import Icon from './Icon';
 import { site } from '@/lib/site';
 import './ContactLinks.css';
 
-const waText = 'Hi TensorShield, I would like my AI app tested. Here is what it does: ';
-const subject = 'I would like my AI app tested';
-const body = 'Link to our app: \nWhat it does: \nWhen we need this done: \n';
+// Two kinds of message: an owner who wants a test, and a hacker who wants to join.
+export type Kind = 'test' | 'join';
+const text = {
+  test: { wa: 'Hi TensorShield, I would like my AI app tested. Here is what it does: ', subject: 'I would like my AI app tested', body: 'Link to our app: \nWhat it does: \nWhen we need this done: \n' },
+  join: { wa: 'Hi TensorShield, I would like to join as an ethical hacker. Here is a link to my work: ', subject: 'I would like to join as an ethical hacker', body: 'A link to my work: \nWhat I like to test: \nWhere I am and when I am free: \n' },
+};
 const e = encodeURIComponent;
-export const waHref = `${site.whatsapp}?text=${e(waText)}`;
-const mailto = `mailto:${site.email}?subject=${e(subject)}&body=${e(body)}`;
-const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${e(site.email)}&su=${e(subject)}&body=${e(body)}`;
-const outlook = `https://outlook.office.com/mail/deeplink/compose?to=${e(site.email)}&subject=${e(subject)}&body=${e(body)}`;
+const links = (kind: Kind) => {
+  const { wa, subject, body } = text[kind];
+  return {
+    wa: `${site.whatsapp}?text=${e(wa)}`,
+    mailto: `mailto:${site.email}?subject=${e(subject)}&body=${e(body)}`,
+    gmail: `https://mail.google.com/mail/?view=cm&fs=1&to=${e(site.email)}&su=${e(subject)}&body=${e(body)}`,
+    outlook: `https://outlook.office.com/mail/deeplink/compose?to=${e(site.email)}&subject=${e(subject)}&body=${e(body)}`,
+  };
+};
+export const waHref = links('test').wa;
 
 function CopyEmail() {
   const [done, setDone] = useState(false);
@@ -28,7 +37,8 @@ function CopyEmail() {
   return <button type="button" onClick={copy} aria-live="polite">{done ? 'Address copied' : 'Copy address'}</button>;
 }
 
-export function EmailChoices() {
+export function EmailChoices({ kind = 'test' }: { kind?: Kind }) {
+  const { gmail, outlook, mailto } = links(kind);
   return (
     <div className="em-choices">
       <a href={gmail} target="_blank" rel="noopener">Gmail</a>
@@ -39,11 +49,12 @@ export function EmailChoices() {
   );
 }
 
-export function WhatsAppButton({ label = 'WhatsApp us', className = 'btn btn-primary' }: { label?: string; className?: string }) {
-  return <a href={waHref} className={className} target="_blank" rel="noopener"><Icon name="whatsapp" /> {label}</a>;
+export function WhatsAppButton({ label = 'WhatsApp us', className = 'btn btn-primary', kind = 'test' }: { label?: string; className?: string; kind?: Kind }) {
+  return <a href={links(kind).wa} className={className} target="_blank" rel="noopener"><Icon name="whatsapp" /> {label}</a>;
 }
 
-export function EmailButton({ className = 'btn btn-ghost' }: { className?: string }) {
+export function EmailButton({ className = 'btn btn-ghost', kind = 'test' }: { className?: string; kind?: Kind }) {
+  const { mailto } = links(kind);
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLSpanElement>(null);
   useEffect(() => {
@@ -62,15 +73,16 @@ export function EmailButton({ className = 'btn btn-ghost' }: { className?: strin
   return (
     <span className="em-wrap" ref={box}>
       <a href={mailto} className={className} onClick={onClick} aria-expanded={open}><Icon name="mail" /> Email us</a>
-      {open && <span className="em-pop"><strong>{site.email}</strong><EmailChoices /></span>}
+      {open && <span className="em-pop"><strong>{site.email}</strong><EmailChoices kind={kind} /></span>}
     </span>
   );
 }
 
-export function QuickBar() {
+export function QuickBar({ kind = 'test' }: { kind?: Kind }) {
+  const { wa, mailto } = links(kind);
   return (
     <div className="quick-bar" role="group" aria-label="Contact us" data-llms-skip="">
-      <a href={waHref} target="_blank" rel="noopener" className="btn btn-primary"><Icon name="whatsapp" /> WhatsApp</a>
+      <a href={wa} target="_blank" rel="noopener" className="btn btn-primary"><Icon name="whatsapp" /> WhatsApp</a>
       <a href={mailto} className="btn btn-ghost"><Icon name="mail" /> Email</a>
     </div>
   );

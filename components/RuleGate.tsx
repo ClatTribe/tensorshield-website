@@ -12,7 +12,7 @@ const rows = [
 export default function RuleGate() {
   return (
     <div className="ts-gate" role="table" aria-label="Sample rules for an order assistant">
-      <div className="tg-head mono" role="row">
+      <div className="tg-head" role="row">
         <span role="columnheader">Your AI wants to</span><span className="tg-mid" role="columnheader">Your rules</span><span role="columnheader">Decision</span>
       </div>
       {rows.map((r, i) => (
@@ -22,7 +22,7 @@ export default function RuleGate() {
           <span className="tg-out" role="cell">{r.v}</span>
         </div>
       ))}
-      <p className="tg-foot"><span className="mono">Record</span> Every request and decision is saved with its time.</p>
+      <p className="tg-foot">Every request and decision is saved with its time.</p>
     </div>
   );
 }

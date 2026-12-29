@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...pages.map(([path, priority]) => ({ url: `${SITE_URL}${path === '/' ? '' : path}`, lastModified: path === '/' ? site.updated : site.legalUpdated, priority })),
     { url: `${SITE_URL}/sample-report`, lastModified: site.updated, priority: 0.8 },
+    { url: `${SITE_URL}/ethical-hackers`, lastModified: site.updated, priority: 0.6 },
     { url: `${SITE_URL}/guides`, lastModified: newest, priority: 0.7 },
     ...guides.map((g) => ({ url: `${SITE_URL}${guidePath(g.slug)}`, lastModified: g.updated, priority: 0.8 })),
   ];

@@ -1,11 +1,10 @@
-.ts-report { border: 1px solid var(--line-2); border-radius: 20px; background: linear-gradient(180deg, rgba(20, 24, 33, 0.96), rgba(10, 12, 16, 0.98)); box-shadow: 0 40px 100px -40px #000, 0 0 90px -30px rgba(195, 255, 79, 0.22); overflow: hidden; }
+.ts-report { border: 1px solid var(--line-2); border-radius: var(--r); background: var(--panel); box-shadow: 0 40px 100px -40px #000, 0 0 90px -30px rgba(195, 255, 79, 0.22); overflow: hidden; }
 .ts-report .rp-bar { display: flex; justify-content: space-between; align-items: center; padding: 10px 20px 10px 10px; border-bottom: 1px solid var(--line); font-size: 0.78rem; }
 .ts-report [role='tablist'] { display: flex; gap: 4px; }
 .ts-report [role='tab'] { min-height: 44px; padding: 0 16px; border: 0; border-radius: 12px; background: none; color: var(--muted); font: 550 0.92rem var(--font); cursor: pointer; }
 .ts-report [role='tab']:hover { color: var(--text); }
 .ts-report [role='tab'][aria-selected='true'] { background: rgba(195, 255, 79, 0.12); color: var(--lime); }
 .ts-report .rp-page { padding: clamp(20px, 3vw, 30px); }
-.ts-report .rp-page:not([hidden]) { animation: rise 0.45s var(--ease) both; }
 .ts-report h3 { font-size: 1.35rem; margin-bottom: 14px; }
 .ts-report dl { margin: 0; display: grid; grid-template-columns: 124px minmax(0, 1fr); }
 .ts-report dt, .ts-report dd { margin: 0; padding: 11px 0; border-top: 1px solid var(--line); font-size: 0.92rem; line-height: 1.55; }

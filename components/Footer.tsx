@@ -6,7 +6,7 @@ import { topGuides, guidePath } from '@/lib/guides';
 import './Footer.css';
 
 const cols = [
-  { title: 'TensorShield', links: [['/#services', 'How it works'], ['/#control', 'Agent control'], ['/sample-report', 'Sample report'], ['/#compliance', 'SOC 2 and ISO 27001'], ['/#company', 'Who you work with'], ['/#contact', 'Contact']] },
+  { title: 'TensorShield', links: [['/#services', 'How it works'], ['/#control', 'Agent control'], ['/sample-report', 'Sample report'], ['/#compliance', 'SOC 2 and ISO 27001'], ['/ethical-hackers', 'For ethical hackers'], ['/#contact', 'Contact']] },
   { title: 'Guides', links: [...topGuides.map((g) => [guidePath(g.slug), g.short]), ['/guides', 'All guides']] },
   { title: 'Legal', links: [['/legal/privacy', 'Privacy policy'], ['/legal/terms', 'Terms of service'], ['/legal/refunds', 'Cancellation and refunds'], ['/legal/responsible-disclosure', 'Report a security issue']] },
 ];

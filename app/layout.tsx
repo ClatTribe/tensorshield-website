@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from 'next';
 import { Geist, Geist_Mono, Instrument_Serif } from 'next/font/google';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
-import Reveal from '@/components/Reveal';
 import { Analytics } from '@vercel/analytics/next';
 import JsonLd from '@/components/JsonLd';
 import { site, SITE_URL } from '@/lib/site';
@@ -12,7 +11,6 @@ import './pages.css';
 
 const geist = Geist({ subsets: ['latin'], variable: '--font-geist', display: 'swap' });
 const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono', display: 'swap' });
-const instrument = Instrument_Serif({ subsets: ['latin'], weight: '400', style: 'italic', variable: '--font-instrument', display: 'swap' });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -27,6 +25,7 @@ export const metadata: Metadata = {
   },
 };
 
+const instrument = Instrument_Serif({ subsets: ['latin'], weight: '400', style: 'italic', variable: '--font-instrument', display: 'swap' });
 export const viewport: Viewport = { themeColor: '#050608' };
 
 const orgSchema = [
@@ -58,7 +57,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${geist.variable} ${geistMono.variable} ${instrument.variable}`}>
       <head>
         <link rel="alternate" type="text/plain" title="LLM summary" href="/llms.txt" />
-        <noscript><style>{'.reveal,.rise{opacity:1!important;transform:none!important}'}</style></noscript>
         <JsonLd data={orgSchema} />
       </head>
       <body>
@@ -66,7 +64,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Nav />
         <main id="main">{children}</main>
         <Footer />
-        <Reveal />
         <Analytics />
       </body>
     </html>

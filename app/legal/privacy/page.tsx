@@ -19,6 +19,7 @@ export default function Privacy() {
         <thead><tr><th>Data</th><th>Purpose</th><th>Basis</th></tr></thead>
         <tbody>
           <tr><td>Your name, email, phone number, company and anything else you send us by email, WhatsApp or phone</td><td>Responding to your enquiry, scoping and quoting</td><td>Your consent; steps prior to a contract</td></tr>
+          <tr><td>If you ask to join us as a tester: your contact details, links to your work and what you tell us about yourself</td><td>Replying and deciding whether to work together</td><td>Your consent; steps prior to a contract</td></tr>
           <tr><td>Customer contact and billing details</td><td>Delivering services, invoicing, tax compliance</td><td>Contract; legal obligation</td></tr>
           <tr><td>Engagement data (scope, test-account credentials, findings, evidence)</td><td>Performing authorised security testing and reporting</td><td>Contract</td></tr>
           <tr><td>Basic, cookieless usage analytics (pages viewed, referrer, approximate country)</td><td>Improving the website</td><td>Legitimate use; no personal profiles are built</td></tr>

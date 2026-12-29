@@ -25,8 +25,8 @@
 /* Links to guides, used on the home page too */
 .guide-links { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
 .guide-links a { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 18px 4px; border-bottom: 1px solid var(--line); font-size: 1.08rem; font-weight: 550; transition: color 0.2s; }
-.guide-links a:hover { color: var(--lime); }
-.guide-links svg { flex: none; color: var(--lime); }
+.guide-links a:hover { color: #fff; }
+.guide-links svg { flex: none; color: var(--dim); }
 
 /* Downloads and the tier calculator */
 .pg-guides .get { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; margin: 1.4em 0; }
@@ -45,6 +45,9 @@
 .pg-guides .rep-meta dt, .pg-guides .rep-meta dd { margin: 0; padding: 11px 0; border-top: 1px solid var(--line); }
 .pg-guides .rep-meta dt { color: var(--dim); }
 .pg-guides .finding { margin: 28px 0; padding: clamp(20px, 3vw, 30px); border: 1px solid var(--line-2); border-radius: var(--r); background: var(--surface); }
+.pg-guides .rep-shot { margin: 1.4em 0; }
+.pg-guides .rep-shot img { display: block; width: 100%; max-width: 420px; height: auto; border: 1px solid var(--line-2); border-radius: var(--r); }
+.pg-guides .rep-shot figcaption { margin-top: 10px; color: var(--muted); font-size: 0.9rem; }
 .pg-guides .finding h3 { margin: 10px 0 14px; font-size: 1.25rem; }
 .pg-guides .finding h4 { margin: 1.3em 0 0.4em; font-size: 0.98rem; letter-spacing: 0; }
 .pg-guides .finding p:last-child, .pg-guides .finding ol:last-child { margin-bottom: 0; }

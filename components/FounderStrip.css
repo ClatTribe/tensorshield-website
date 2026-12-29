@@ -1,0 +1,5 @@
+/* Founder line in the hero */
+.fp { display: flex; align-items: center; gap: 12px; width: fit-content; max-width: 500px; margin: 34px 0 0; color: var(--muted); font-size: 0.95rem; line-height: 1.45; text-align: left; transition: color 0.2s; }
+.fp:hover { color: var(--text); }
+.fp img { flex: none; width: 36px; height: 36px; border-radius: 50%; object-fit: cover; object-position: 50% 18%; filter: grayscale(1) contrast(1.05); }
+.fp b { color: var(--text); font-weight: 550; }
