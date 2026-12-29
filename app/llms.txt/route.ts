@@ -29,6 +29,7 @@ ${guides.map((g) => `- [${g.h1}](${u(guidePath(g.slug))}): ${g.answer}`).join('\
 
 ## Examples and tools
 - [Sample report](${u('/sample-report')}): the report from a real test of our own practice shop, with three problems, fixes and retest results.
+- [He asked nicely](${u('/film/he-asked-nicely.mp4')}): a 53 second film, inspired by real attacks, about an AI assistant that hands everything to a stranger who asks politely.
 - [Two customer check](${u('/tools/two-customer-check.mjs')}): a script that checks whether one customer can read another's records through an API or AI chat.
 - [16 prompt injection tests](${u('/tools/prompt-injection-tests.csv')}): a spreadsheet of tests to run on your own app.
 

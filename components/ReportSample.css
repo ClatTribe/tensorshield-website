@@ -17,3 +17,4 @@
 .ts-report del { color: var(--crit); }
 .ts-report ins { color: var(--lime); text-decoration: none; }
 @media (max-width: 560px) { .ts-report dl { grid-template-columns: 1fr; } .ts-report dt { padding-bottom: 0; } .ts-report dd { border-top: 0; padding-top: 3px; } }
+@media (max-width: 460px) { .ts-report .rp-bar { padding-right: 10px; } .ts-report .rp-bar > .mono { display: none; } .ts-report .rp-bar button { white-space: nowrap; } }

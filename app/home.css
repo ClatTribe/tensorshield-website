@@ -19,7 +19,7 @@
 .top::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px); background-size: 64px 64px; mask-image: radial-gradient(ellipse at 50% 20%, #000, transparent 72%); }
 .top > * { position: relative; }
 .top h1 span { margin-inline: auto; }
-.top .lead { margin-inline: auto; }
+.top .lead { margin-inline: auto; text-wrap: balance; }
 .top .actions { justify-content: center; }
 .top .fp { margin-inline: auto; }
 .top h1 { font-size: clamp(3.3rem, 8vw, 7.2rem); line-height: 1; letter-spacing: -0.05em; }
@@ -42,7 +42,7 @@
 .log-say { position: sticky; top: 120px; }
 
 /* The film */
-.film-split { display: grid; grid-template-columns: 350px minmax(0, 1fr); gap: clamp(36px, 7vw, 110px); align-items: center; }
+.film-split { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(36px, 7vw, 110px); align-items: center; }
 .pg-dark .film-true { margin: 34px 0 0; font-weight: 550; }
 
 /* Statements: what it does, what that means */
