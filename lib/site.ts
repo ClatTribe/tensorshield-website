@@ -20,10 +20,8 @@ export const site = {
     name: 'Ashish Mishra',
     role: 'Founder',
     linkedin: 'https://www.linkedin.com/in/eashishm/',
-    summary: 'around a decade of cybersecurity experience, including at Google and Intel',
+    summary: 'around a decade of cybersecurity experience, including Google Cloud security and malware detection at Intel Security, and a short time on Gemini',
   },
-  // The strip at the very top of every page. Change it when there is news; empty text hides it.
-  news: { tag: 'New', text: 'See what an AI app security report looks like', section: 'report' },
   // Fill these in once incorporated. Empty values are hidden from the footer.
   legal: {
     entity: '',
@@ -32,5 +30,5 @@ export const site = {
     address: '',
   },
   updated: '2026-12-29', // home page
-  legalUpdated: '2026-12-28', // legal pages
+  legalUpdated: '2026-12-29', // legal pages
 };

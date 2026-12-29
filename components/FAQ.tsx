@@ -4,20 +4,19 @@ import './FAQ.css';
 
 export type QA = { q: string; a: string };
 
-export default function FAQ({ items, title = 'Questions, answered', eyebrow = 'FAQ' }: { items: QA[]; title?: string; eyebrow?: string }) {
+export default function FAQ({ items, title = 'Questions, answered' }: { items: QA[]; title?: string }) {
   return (
     <section className="section ts-faq" id="faq">
       <div className="container faq-wrap">
-        <div className="faq-head reveal">
-          <span className="eyebrow">{eyebrow}</span>
+        <div className="faq-head">
           <h2>{title}</h2>
           <p className="muted">
-            Can’t find what you need? <a className="link-arrow" href="#contact">Ask us directly</a>
+            Can’t find what you need? <a href="#contact">Ask us directly</a>
           </p>
         </div>
         <div className="faq-list">
           {items.map((i, n) => (
-            <details className="faq reveal" open={n === 0} key={i.q}>
+            <details className="faq" open={n === 0} key={i.q}>
               <summary>
                 <span>{i.q}</span>
                 <span className="plus" aria-hidden="true" />

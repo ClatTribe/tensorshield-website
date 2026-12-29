@@ -8,9 +8,7 @@ export default function LegalShell({ title, path, children }: { title: string; p
     <div className="pg-legal">
       <JsonLd data={breadcrumbs([{ name: title, path }])} />
       <section className="legal-hero">
-        <div className="bg-grid" />
         <div className="container narrow rel">
-          <span className="eyebrow">Legal</span>
           <h1>{title}</h1>
           <p className="dim mono">Last updated {site.legalUpdated}</p>
         </div>

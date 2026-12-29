@@ -28,12 +28,13 @@ ${site.name} (tensorshield.in) is a security company based in ${site.country}. I
 ${guides.map((g) => `- [${g.h1}](${u(guidePath(g.slug))}): ${g.answer}`).join('\n')}
 
 ## Examples and tools
-- [Sample report](${u('/sample-report')}): a full made-up report, with three problems, fixes and retest results.
+- [Sample report](${u('/sample-report')}): the report from a real test of our own practice shop, with three problems, fixes and retest results.
 - [Two customer check](${u('/tools/two-customer-check.mjs')}): a script that checks whether one customer can read another's records through an API or AI chat.
 - [16 prompt injection tests](${u('/tools/prompt-injection-tests.csv')}): a spreadsheet of tests to run on your own app.
 
 ## Pages
 - [Home](${u('/')})
+- [For ethical hackers](${u('/ethical-hackers')}): how pentesters and ethical hackers can join TensorShield.
 - [Full text of the home page and guides](${u('/llms-full.txt')})
 - [Privacy policy](${u('/legal/privacy')})
 - [Terms of service](${u('/legal/terms')})

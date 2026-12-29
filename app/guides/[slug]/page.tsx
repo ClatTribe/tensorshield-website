@@ -83,12 +83,11 @@ export default async function GuidePage({ params }: Props) {
     <article className="pg-guides">
       <JsonLd data={schema} />
       <header className="g-hero">
-        <div className="bg-grid" />
         <div className="container narrow rel">
           <nav className="crumbs" aria-label="Breadcrumb" data-llms-skip=""><ol><li><Link href="/">Home</Link></li><li><Link href="/guides">Guides</Link></li><li aria-current="page">{g.short}</li></ol></nav>
           <h1>{g.h1}</h1>
           <div className="tldr"><strong>Short answer</strong><p>{g.answer}</p></div>
-          <p className="byline">By <Link href="/#company">TensorShield</Link>. Updated <time dateTime={g.updated}>{longDate(g.updated)}</time>.</p>
+          <p className="byline">By <Link href="/">TensorShield</Link>. Updated <time dateTime={g.updated}>{longDate(g.updated)}</time>.</p>
         </div>
       </header>
       <div className="section-tight" style={{ paddingTop: 16 }}>

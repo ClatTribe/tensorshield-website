@@ -22,7 +22,7 @@ const moved: [string, string][] = [
   ['/compliance/:slug*', '/guides/soc-2-iso-27001-ai-testing'],
   ['/vapt-india', '/guides/ai-security-testing-vs-penetration-testing'],
   ['/trust', '/#care'],
-  ['/about', '/#company'],
+  ['/about', '/'],
   ['/pricing', '/guides/ai-app-security-testing-cost'],
   ['/pricing.json', '/llms.txt'],
   ['/contact', '/#contact'],

@@ -5,7 +5,6 @@ import { useEffect, useState } from 'react';
 import Logo from './Logo';
 import Icon from './Icon';
 import { cx } from '@/lib/cx';
-import { site } from '@/lib/site';
 import './Nav.css';
 
 // Sections of the landing page. From a legal page the same links lead back to it.
@@ -16,6 +15,8 @@ const links = [
   { id: 'report', label: 'Sample report' },
   { id: 'clients', label: 'Who we help' },
 ];
+// Pages of their own, for people who are not buying a test.
+const pages = [{ href: '/ethical-hackers', label: 'For hackers' }];
 
 export default function Nav() {
   const path = usePathname();
@@ -32,14 +33,6 @@ export default function Nav() {
   useEffect(() => setOpen(false), [path]);
 
   return (
-    <>
-    {site.news.text && (
-      <a className="ts-announce" href={to(site.news.section)}>
-        <span className="chip-new">{site.news.tag}</span>
-        <span>{site.news.text}</span>
-        <Icon name="arrow" size={14} />
-      </a>
-    )}
     <header className={cx('ts-nav', { scrolled: scrolled || open })}>
       <div className="container nav-inner">
         <Link href="/" className="nav-logo" aria-label="TensorShield home">
@@ -48,10 +41,11 @@ export default function Nav() {
 
         <nav className="nav-links" aria-label="Primary">
           {links.map((l) => <a href={to(l.id)} key={l.id} className="nav-link">{l.label}</a>)}
+          {pages.map((p) => <Link href={p.href} key={p.href} className={cx('nav-link', { active: path === p.href })} aria-current={path === p.href ? 'page' : undefined}>{p.label}</Link>)}
         </nav>
 
         <div className="nav-cta">
-          <a href={to('contact')} className="btn btn-primary btn-sm">Contact us</a>
+          <a href={to('contact')} className="btn btn-ghost btn-sm">Contact us</a>
           <button className="burger" aria-label="Open menu" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
             <Icon name={open ? 'x' : 'menu'} size={22} />
           </button>
@@ -62,11 +56,11 @@ export default function Nav() {
         <div className="mobile">
           <div className="container">
             {links.map((l) => <a href={to(l.id)} key={l.id} onClick={() => setOpen(false)}>{l.label}</a>)}
+            {pages.map((p) => <Link href={p.href} key={p.href} onClick={() => setOpen(false)}>{p.label}</Link>)}
             <a href={to('contact')} className="btn btn-primary btn-block" onClick={() => setOpen(false)}>Contact us</a>
           </div>
         </div>
       )}
     </header>
-    </>
   );
 }

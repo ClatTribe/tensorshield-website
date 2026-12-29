@@ -1,28 +1,18 @@
-// Hero visual: an illustrative, looping agent run. Content is server-rendered; ConsoleAnimator replays it line by line.
-import type { ReactNode } from 'react';
+// A terminal that replays a real session once: what we typed, the raw replies and our own short notes. No window around it.
+// Every command and reply comes from ../sample_report_test (session.txt and recorded_ai_run.json). Never invent one.
 import ConsoleAnimator from './ConsoleAnimator';
 import './Console.css';
 
-export type Line = { t: string; c: 'cyan' | 'lime' | 'crit' | 'dim'; m: string };
+// cmd: typed in a shell. ask: typed to the AI. out: raw reply. bad: a reply we should never get. good: the reply after the fix. note: our comment.
+export type Line = { k: 'cmd' | 'ask' | 'out' | 'bad' | 'good' | 'note'; m: string };
+const lead = { cmd: '$ ', ask: '> ', note: '# ', out: '', bad: '', good: '' };
 
-export default function Console({ lines, title, status, label, foot }: { lines: Line[]; title: string; status: string; label: string; foot: ReactNode }) {
+export default function Console({ lines, label }: { lines: Line[]; label: string }) {
   return (
-    <div className="ts-console" role="group" aria-label={label}>
-      <div className="console-bar">
-        <span className="lights"><i /><i /><i /></span>
-        <span className="mono console-title">{title}</span>
-        <span className="live"><span className="dot pulse" /> {status}</span>
-      </div>
-      <div className="console-body mono" data-console>
-        {lines.map((l, i) => (
-          <div className="ln" key={i}>
-            <span className={`tag ${l.c}`}>[{l.t}]</span> <span className="msg">{l.m}</span>
-          </div>
-        ))}
-        <div className="ln cursor-ln"><span className="tag lime">$</span> <span className="cursor" /></div>
-      </div>
-      <div className="console-foot">
-        {foot}
+    <div className="ts-console mono" role="group" aria-label={label} data-llms-skip="">
+      <div data-console>
+        {lines.map((l, i) => <div className={`ln ${l.k}`} key={i}><span>{lead[l.k]}{l.m}</span></div>)}
+        <div className="ln cursor-ln" aria-hidden="true">$ <span className="cursor" /></div>
       </div>
       <ConsoleAnimator />
     </div>

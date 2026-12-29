@@ -42,6 +42,7 @@ export default function Terms() {
 
       <h2>8. Website use</h2>
       <p>Content on this website is provided for general information and is not legal or compliance advice. Do not attempt to probe, scan or test this website except as permitted by our <Link href="/legal/responsible-disclosure">responsible disclosure policy</Link>.</p>
+      <p>Our film “He asked nicely” is a story inspired by separate real attacks, some of them tests by researchers and ethical hackers. Its people and company are invented and its voice was made with AI. Music: “Red” by <a href="https://www.scottbuckley.com.au" target="_blank" rel="noopener">Scott Buckley</a>, released under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, shortened and mixed with other sounds.</p>
 
       <h2>9. Governing law</h2>
       <p>These terms are governed by the laws of India. Disputes are subject to the exclusive jurisdiction of the courts specified in your signed agreement, or otherwise the courts of India.</p>
