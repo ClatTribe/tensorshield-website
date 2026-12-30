@@ -10,7 +10,7 @@ import { SITE_URL, site } from '@/lib/site';
 import '../home.css';
 
 const title = 'Join Us as an Ethical Hacker or Pentester';
-const description = 'Are you an ethical hacker or pentester? Break AI apps, chatbots and AI agents with TensorShield, all of it legal. Don’t send a CV. Send something you found.';
+const description = 'Are you an ethical hacker or pentester? Break apps, APIs and the AI inside them with TensorShield, all of it legal. Don’t send a CV. Send something you found.';
 const path = '/ethical-hackers';
 export const metadata = pageMeta({ title, description, path, image: '/social-hackers.png' });
 export const viewport = { themeColor: '#000000' };
@@ -46,7 +46,7 @@ export default function EthicalHackers() {
       <Scene>
         <h1><span>They say AI is the better hacker. </span><span>Prove them wrong.</span></h1>
         <div className="scene-rest">
-          <p className="lead">AI finds the obvious holes. You find the one nobody thought of. We want ethical hackers and pentesters to break AI apps, chatbots and agents with us, all of it legal.</p>
+          <p className="lead">AI finds the obvious holes. You find the one nobody thought of. We want ethical hackers and pentesters to break apps, APIs and the AI inside them with us, all of it legal.</p>
           <div className="actions"><WhatsAppButton kind="join" /><EmailButton kind="join" /></div>
           <FounderStrip>You’d work with <b>{site.founder.name}</b>. Around a decade in security, from malware detection at Intel Security to Google Cloud security.</FounderStrip>
         </div>

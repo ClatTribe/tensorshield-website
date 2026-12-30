@@ -9,7 +9,7 @@ import './ContactLinks.css';
 // Two kinds of message: an owner who wants a test, and a hacker who wants to join.
 export type Kind = 'test' | 'join';
 const text = {
-  test: { wa: 'Hi TensorShield, I would like my AI app tested. Here is what it does: ', subject: 'I would like my AI app tested', body: 'Link to our app: \nWhat it does: \nWhen we need this done: \n' },
+  test: { wa: 'Hi TensorShield, I would like my app tested. Here is what it does: ', subject: 'I would like my app tested', body: 'Link to our app: \nWhat it does: \nWhen we need this done: \n' },
   join: { wa: 'Hi TensorShield, I would like to join as an ethical hacker. Here is a link to my work: ', subject: 'I would like to join as an ethical hacker', body: 'A link to my work: \nWhat I like to test: \nWhere I am and when I am free: \n' },
 };
 const e = encodeURIComponent;

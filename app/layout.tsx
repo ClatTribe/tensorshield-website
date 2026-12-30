@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: `${site.name} | Security testing for AI apps`, template: `%s | ${site.name}` },
+  title: { default: `${site.tagline} | ${site.name}`, template: `%s | ${site.name}` },
   description: site.description,
   icons: { icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }, { url: '/icon-192.png', sizes: '192x192', type: 'image/png' }], apple: '/apple-touch-icon.png' },
   manifest: '/site.webmanifest',
@@ -37,6 +37,7 @@ const orgSchema = [
     url: SITE_URL,
     logo: { '@type': 'ImageObject', url: `${SITE_URL}/icon-512.png`, width: 512, height: 512 },
     image: `${SITE_URL}/social.png`,
+    slogan: site.tagline,
     description: site.description,
     disambiguatingDescription: 'A security testing company in India. Not connected to the 2025 research paper called TensorShield about on-device AI models.',
     email: site.email,
@@ -46,7 +47,7 @@ const orgSchema = [
       description: `Founder of ${site.name}, with ${site.founder.summary}`, worksFor: { '@id': orgId }, sameAs: [site.founder.linkedin],
     },
     areaServed: 'Worldwide',
-    knowsAbout: ['AI application security', 'AI agent security', 'Prompt injection', 'Penetration testing', 'Security testing', 'API security testing', 'Web application security'],
+    knowsAbout: ['Application security', 'API security testing', 'AI application security', 'AI agent security', 'Prompt injection', 'Penetration testing', 'Security testing', 'Web application security'],
     contactPoint: [{ '@type': 'ContactPoint', contactType: 'sales', telephone: site.phoneE164, email: site.email, areaServed: 'Worldwide', availableLanguage: ['English', 'Hindi'] }],
   },
   { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE_URL}/#website`, url: SITE_URL, name: site.name, inLanguage: 'en', publisher: { '@id': orgId } },

@@ -1,16 +1,16 @@
 # TensorShield: full site content
 
 Source: https://www.tensorshield.in
-Generated: 2026-12-29
+Generated: 2026-12-30
 
 
 ---
 
 URL: https://www.tensorshield.in/
-Title: AI App Security Testing for Chatbots and Agents | TensorShield
-Summary: We attack your AI app, chatbot or agent before someone else does, show you what we got into and help you fix it. For AI companies, agencies and MSPs.
+Title: Get Hacked by Us, First: App & API Security Testing | TensorShield
+Summary: We attack your app and its API before someone else does, show you what we got into and help you fix it. If your app uses AI, we test that too.
 # Get hacked by us, first.
-Could your AI app, chatbot or agent leak a customer’s details, or do something you never allowed? With your permission, we try to make it happen first. You get proof, and help fixing it.
+Could your app or its API leak a customer’s details, or do something you never allowed? With your permission, we try to make it happen first. You get proof, and help fixing it.
 WhatsApp us Email usBy Ashish Mishra. Before this: Google Cloud security, Gemini, Intel Security.
 
 ## If your app does any of these, get it tested.
@@ -24,7 +24,7 @@ If your app’s AI reads email and can open your files, one message may be all i
 Inspired by real attacks
 
 ## We find the problems. You get help fixing them.
-TensorShield does security testing for AI apps, chatbots and AI agents. We work from the outside, the way a stranger on the internet would, so you don’t need to share your code to start.
+TensorShield does security testing for apps and APIs, and the AI inside them. We work from the outside, the way a stranger on the internet would, so you don’t need to share your code to start.
 -
 
 ### You tell us about it
@@ -124,7 +124,7 @@ See all guides
 ## Before you decide
 Can’t find what you need? Ask us directly
 What does TensorShield do?
-TensorShield is a security company based in India. We test AI apps, chatbots and AI agents by attacking them with your permission. We show you proof of what we got into, help you fix it and test again. We also help you set fixed rules for what your AI can do.
+TensorShield is a security company based in India. We test apps and APIs, and the AI inside them, by attacking them with your permission. We show you proof of what we got into, help you fix it and test again. We also help you set fixed rules for what your AI can do.
 What do you test?
 The web app, the API behind it and the AI itself. We check whether one customer can see another’s data, whether hidden instructions can mislead the AI, and whether it can be made to do something nobody approved.
 How is this different from a normal penetration test?
@@ -152,9 +152,9 @@ Prefer to talk? Call +91 80049 20400, Monday to Saturday, 10:00 to 19:00 India t
 
 URL: https://www.tensorshield.in/ethical-hackers
 Title: Join Us as an Ethical Hacker or Pentester | TensorShield
-Summary: Are you an ethical hacker or pentester? Break AI apps, chatbots and AI agents with TensorShield, all of it legal. Don’t send a CV. Send something you found.
+Summary: Are you an ethical hacker or pentester? Break apps, APIs and the AI inside them with TensorShield, all of it legal. Don’t send a CV. Send something you found.
 # They say AI is the better hacker. Prove them wrong.
-AI finds the obvious holes. You find the one nobody thought of. We want ethical hackers and pentesters to break AI apps, chatbots and agents with us, all of it legal.
+AI finds the obvious holes. You find the one nobody thought of. We want ethical hackers and pentesters to break apps, APIs and the AI inside them with us, all of it legal.
 WhatsApp us Email usYou’d work with Ashish Mishra. Around a decade in security, from malware detection at Intel Security to Google Cloud security.
 
 ## The attacks scanners miss.
@@ -180,7 +180,7 @@ Summary: Plain answers to common questions about AI app security: how testing wo
 - Guides
 
 # AI app security, in plain English.
-Short answers to the questions people ask before they test a chatbot, AI app or AI agent.
+Short answers to the questions people ask before they test an AI app.
 
 ## Start here
 - What is AI app security testing?

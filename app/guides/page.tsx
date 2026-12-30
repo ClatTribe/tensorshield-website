@@ -32,7 +32,7 @@ export default function Guides() {
         <div className="container narrow rel">
           <nav className="crumbs" aria-label="Breadcrumb"><ol><li><Link href="/">Home</Link></li><li aria-current="page">Guides</li></ol></nav>
           <h1>AI app security, in plain English.</h1>
-          <p className="g-lead">Short answers to the questions people ask before they test a chatbot, AI app or AI agent.</p>
+          <p className="g-lead">Short answers to the questions people ask before they test an AI app.</p>
         </div>
       </section>
       <section className="section-tight" style={{ paddingTop: 0 }}><div className="container narrow">
