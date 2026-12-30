@@ -8,7 +8,7 @@ export function GET() {
   const u = (p: string) => `${SITE_URL}${p}`;
   const body = `# ${site.name}
 
-> ${site.description}
+> ${site.tagline}. ${site.description}
 
 ${site.name} (tensorshield.in) is a security company based in ${site.country}. It is not connected to the 2025 research paper of the same name about protecting on-device AI models. It serves companies that sell AI products, agencies that build AI apps for clients, and IT service providers (MSPs).
 

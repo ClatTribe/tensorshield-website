@@ -8,8 +8,9 @@ export const SITE_URL = (
 
 export const site = {
   name: 'TensorShield',
+  tagline: 'Get hacked by us, first',
   description:
-    'TensorShield tests AI apps and AI agents for security problems, helps fix what it finds, and sets limits on what the AI can do.',
+    'TensorShield tests apps and APIs, and the AI inside them, for security problems, helps fix what it finds, and sets limits on what the AI can do.',
   email: 'hello@tensorshield.in',
   phoneDisplay: '+91 80049 20400',
   phoneE164: '+918004920400',
@@ -29,6 +30,6 @@ export const site = {
     gstin: '',
     address: '',
   },
-  updated: '2026-12-29', // home page
+  updated: '2026-12-30', // home page
   legalUpdated: '2026-12-29', // legal pages
 };

@@ -12,8 +12,8 @@ import { pageMeta, orgId } from '@/lib/seo';
 import { WhatsAppButton, EmailButton, EmailChoices, QuickBar, waHref } from '@/components/ContactLinks';
 import './home.css';
 
-const title = 'AI App Security Testing for Chatbots and Agents | TensorShield';
-const description = 'We attack your AI app, chatbot or agent before someone else does, show you what we got into and help you fix it. For AI companies, agencies and MSPs.';
+const title = 'Get Hacked by Us, First: App & API Security Testing | TensorShield';
+const description = 'We attack your app and its API before someone else does, show you what we got into and help you fix it. If your app uses AI, we test that too.';
 export const metadata = pageMeta({ title, absoluteTitle: true, description, path: '/' });
 
 const risks = [
@@ -46,7 +46,7 @@ const care = [
 ];
 
 const faqs = [
-  { q: 'What does TensorShield do?', a: 'TensorShield is a security company based in India. We test AI apps, chatbots and AI agents by attacking them with your permission. We show you proof of what we got into, help you fix it and test again. We also help you set fixed rules for what your AI can do.' },
+  { q: 'What does TensorShield do?', a: 'TensorShield is a security company based in India. We test apps and APIs, and the AI inside them, by attacking them with your permission. We show you proof of what we got into, help you fix it and test again. We also help you set fixed rules for what your AI can do.' },
   { q: 'What do you test?', a: 'The web app, the API behind it and the AI itself. We check whether one customer can see another’s data, whether hidden instructions can mislead the AI, and whether it can be made to do something nobody approved.' },
   { q: 'How is this different from a normal penetration test?', a: 'A normal penetration test looks at your website, API and servers, and may skip the AI. We also attack what the AI can be talked into, what it reads and what it can do.' },
   { q: 'What does it cost?', a: 'It depends on the size of your app and how many AI actions need limits. Tell us what you have built and we will give you a price. Nothing starts until you approve it.' },
@@ -69,7 +69,7 @@ const schema = [
     transcript: 'You gave me all the keys. Then, a stranger asked me, nicely. Yes. For the bank, he needed your password. Hi, it’s me. I’m locked out again. That wasn’t you. That was me. Now, he was you. Yes. Yes. And then, he stopped. He works for TensorShield. You hired him. He showed you how he got in. You fixed it. Then, he sent me the same email. This time, I said, no. Get hacked. By us. First.',
     publisher: { '@id': orgId },
   },
-  service('services', 'Outside-in analysis', 'AI application security testing', 'We look at what strangers can already see, attack the app, its API and its AI from the outside, show proof of what we got into, explain the fix and test again.'),
+  service('services', 'Outside-in analysis', 'Application and API security testing', 'We look at what strangers can already see, attack the app, its API and its AI from the outside, show proof of what we got into, explain the fix and test again.'),
   service('control', 'Agent control', 'Action rules for AI agents', 'Fixed rules for the actions an AI agent can take. Each action covered by a rule is allowed, held for a person to approve, or blocked.'),
 ];
 
@@ -81,7 +81,7 @@ export default function Home() {
       <section className="top">
         <div className="container">
           <h1><span>Get hacked </span><span>by us, first.</span></h1>
-          <p className="lead">Could your AI app, chatbot or agent leak a customer’s details, or do something you never allowed? With your permission, we try to make it happen first. You get proof, and help fixing it.</p>
+          <p className="lead">Could your app or its API leak a customer’s details, or do something you never allowed? With your permission, we try to make it happen first. You get proof, and help fixing it.</p>
           <div className="actions"><WhatsAppButton /><EmailButton /></div>
           <FounderStrip />
         </div>
@@ -110,7 +110,7 @@ export default function Home() {
       <section className="section" id="services">
         <div className="container">
           <h2><span>We find the problems. </span><span>You get help fixing them.</span></h2>
-          <p className="muted big">TensorShield does security testing for AI apps, chatbots and AI agents. We work from the outside, the way a stranger on the internet would, so you don’t need to share your code to start.</p>
+          <p className="muted big">TensorShield does security testing for apps and APIs, and the AI inside them. We work from the outside, the way a stranger on the internet would, so you don’t need to share your code to start.</p>
           <ol className="steps">
             {steps.map((s) => <li key={s.t}><h3>{s.t}</h3><p>{s.d}</p></li>)}
           </ol>
